@@ -1,6 +1,6 @@
 /* 玻璃不透明度：写 <html data-glass-opacity>，CSS 再映射为 --glass-alpha
    ---------------------------------------------------------------
-   允许值 40/50/60/70/80/90/99（%），持久化为 localStorage('glass-opacity')。
+   允许值 20/30/40/50/60/70/80/90/99（%），持久化为 localStorage('glass-opacity')。
    仅 liquid / frost 生效；liquid 上限 90，frost 上限 99；solid 控件禁用。
    与 glass-style.js 通过 'glass-style-change' 事件联动：切换风格后重新
    计算上限、99% 选项禁用态与下拉值。
@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var VALUES = [40, 50, 60, 70, 80, 90, 99];   /* 合法档位，与 head.html 内联脚本一致 */
+  var VALUES = [20, 30, 40, 50, 60, 70, 80, 90, 99];   /* 合法档位，与 head.html 内联脚本一致 */
   var DEFAULTS = { liquid: 40, frost: 80, solid: 40 };
   var CAPS = { liquid: 90, frost: 99, solid: 99 };
   var KEY = 'glass-opacity';
@@ -46,9 +46,9 @@
       return '纯色模式不使用玻璃不透明度，切换到液态或模糊模式后生效。';
     }
     if (style === 'liquid') {
-      return 'Liquid Glass 最高 90%（99% 不可用）；高斯模糊最高 99%。';
+      return 'Liquid Glass 可选 20%–90%（99% 不可用）；高斯模糊最高 99%。';
     }
-    return '高斯模糊最高 99%；Liquid Glass 最高 90%。';
+    return '高斯模糊可选 20%–99%；Liquid Glass 最高 90%。';
   }
 
   function apply() {

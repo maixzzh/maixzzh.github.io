@@ -1,0 +1,715 @@
+/* glass-refraction 站点定制 —— 本文件在 glass.css 之后加载，同级规则必胜
+   库默认是深海军蓝玻璃，此处整体换为浅色主题 */
+
+:root {
+  --gr-blur: 9px;               /* 导航玻璃模糊（默认 26px 过重） */
+  --gr-blur-card: 9px;          /* 卡片玻璃模糊（默认 20px） */
+  --gr-saturation: 1.35;
+  --gr-saturation-card: 1.3;
+  --gr-shimmer-duration: 8s;     /* 导航扫光放缓（默认 7s） */
+  --gr-specular-duration: 8s;    /* 呼吸高光放缓（默认 5s） */
+}
+
+/* 浅色底色变量（.glass 的渐变背景引用这两个变量；
+   .glass-card 的背景在库内是硬编码的，需在下方按类直接覆盖） */
+.glass, .glass-card, .glass-pill {
+  --gr-bg-start: var(--glass-tint-start);
+  --gr-bg-end: var(--glass-tint-end);
+}
+
+/* —— 圆角与站点现有 8px 统一（色散边缘基于圆角定位） —— */
+.glass-card { --gr-radius-card: 8px; }
+.glass      { --gr-radius: 8px; }
+
+/* —— 覆盖库硬编码的深海军蓝卡片背景（rgba(15,18,30,0.52)）为浅色 —— */
+.glass-card {
+  background: var(--glass-card-bg);
+}
+
+/* —— 吸顶导航：库的 .glass 把 position 覆盖成 relative，这里补回 sticky —— */
+.site-header.glass {
+  position: sticky;
+  top: 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px solid var(--border);
+}
+
+/* —— 内边距与原有卡片保持一致（若库未来加 padding 则覆盖之） —— */
+.profile-card.glass-card { padding: 24px; }
+.feed-item.glass-card    { padding: 18px 20px; }
+.side-card.glass-card    { padding: 20px; }
+
+/* —— feed 卡片悬停上浮：库的 .glass-card:hover (0,1,0) 被 main.css
+   的 .feed-item:hover (0,2,0) 压掉，补同级规则恢复玻璃悬停效果 —— */
+.feed-item.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 32px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* —— 老浏览器无 backdrop-filter：底色加浓保证可读 —— */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-pill {
+    --gr-bg-start: var(--glass-fallback-bg);
+    --gr-bg-end: var(--glass-fallback-bg);
+  }
+  .glass-card {
+    background: var(--glass-fallback-bg);
+  }
+}
+
+/* —— 移动端：降低模糊控制开销 —— */
+@media (max-width: 768px) {
+  .glass      { --gr-blur: 10px; }
+  .glass-card { --gr-blur-card: 8px; }
+  .profile-card.glass-card { padding: 18px; }   /* 与 main.css 768px 断点一致 */
+}
+
+/* —— 无障碍：尊重系统「减少动态效果」 —— */
+@media (prefers-reduced-motion: reduce) {
+  .glass, .glass-card, .glass-pill,
+  .glass::before, .glass::after,
+  .glass-card::before, .glass-card::after,
+  .glass-pill::before, .glass-pill::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   视觉风格切换：液态玻璃 / 高斯模糊高透明 / 纯色
+   通过 <html data-glass="..."> 生效；liquid 为默认，无需覆盖
+   ============================================================ */
+
+/* ---------- 切换控件（设置页；自身不带 glass 类，不受风格影响） ---------- */
+.glass-switch,
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--control-bg);            /* 玻璃/纯色头部下都可读 */
+}
+
+.glass-switch button,
+.theme-switch button {
+  font: inherit;
+  font-size: 0.8125rem;                    /* 与元信息字号一致 */
+  line-height: 1;
+  color: var(--text-2);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.glass-switch button:hover,
+.theme-switch button:hover {
+  color: var(--blue);
+  background: rgba(0, 132, 255, 0.08);
+}
+
+.glass-switch button.active,
+.glass-switch button[aria-pressed="true"],
+.theme-switch button.active,
+.theme-switch button[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.glass-switch button:focus-visible,
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* ---------- 风格二：高斯模糊高透明（frost） ---------- */
+html[data-glass="frost"] .glass {
+  background: var(--frost-nav-bg);         /* 覆盖库的两层渐变（含 background-size 复位） */
+  -webkit-backdrop-filter: blur(10px);      /* 纯模糊，去掉 saturate/brightness */
+  backdrop-filter: blur(10px);
+  box-shadow: none;                         /* 去描边环 / 内高光 / 深度投影 */
+  animation: none;                          /* 去扫光 */
+}
+
+/* 去呼吸高光、色散边缘、顶部亮线 */
+html[data-glass="frost"] .glass::before,
+html[data-glass="frost"] .glass::after,
+html[data-glass="frost"] .glass-card::before,
+html[data-glass="frost"] .glass-card::after {
+  content: none;
+}
+
+html[data-glass="frost"] .glass-card {
+  background: var(--frost-card-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+  transition: none;                         /* 无动画无过渡 */
+}
+
+/* 压过库的 .glass-card:hover 与本文件的 .feed-item.glass-card:hover（悬停不上浮） */
+html[data-glass="frost"] .glass-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 老浏览器无 backdrop-filter：底色加浓保证可读（与 liquid 的 0.92 回退一致） */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-glass="frost"] .glass       { background: var(--glass-fallback-bg); }
+  html[data-glass="frost"] .glass-card  { background: var(--glass-fallback-bg); }
+}
+
+/* ---------- 风格三：纯色（solid，还原最初白色卡片） ---------- */
+html[data-glass="solid"] .site-header.glass {
+  background: var(--card);                /* 还原白色吸顶头 */
+  border-radius: 0;                       /* 原头部是通栏直角，无圆角 */
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+
+html[data-glass="solid"] .glass::before,
+html[data-glass="solid"] .glass::after,
+html[data-glass="solid"] .glass-card::before,
+html[data-glass="solid"] .glass-card::after {
+  content: none;
+}
+
+html[data-glass="solid"] .glass-card {
+  background: var(--card);                /* 还原 .card 白底 */
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: box-shadow 0.2s;            /* 还原 main.css 原始悬停过渡 */
+}
+
+html[data-glass="solid"] .glass-card:hover {
+  transform: none;                        /* 压过库上浮与玻璃阴影 */
+  box-shadow: none;
+}
+
+/* feed 卡片保留原始轻微悬停阴影（同 main.css .feed-item:hover） */
+html[data-glass="solid"] .feed-item.glass-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- 移动端（≤768px）：设置入口靠右；frost 降低模糊开销 ---------- */
+@media (max-width: 768px) {
+  .nav-theme-link { display: inline; margin-left: auto; }   /* 移动端：设置入口靠右，导航栏节省空间 */
+  html[data-glass="frost"] .glass {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  html[data-glass="frost"] .glass-card {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* ---------- 文章正文卡片：为阅读体验强制 frost 或 solid ----------
+   只有长正文走这条策略（扫光/色散干扰阅读）。
+   文章标题卡 .post-header、/posts/ 列表、标签页 / 关于页（.page）
+   都已改用 .glass-card，正常参与玻璃风格系统，不在此列。
+   post.css 在后加载且同为 (0,1,0)，故此处必须用 html[data-glass]
+   作用域选择器（0,2,1）才能压过它 */
+html[data-glass="liquid"] .post,
+html[data-glass="frost"] .post {
+  background: var(--post-frost-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+html[data-glass="solid"] .post {
+  background: var(--card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- 移动端「设置」链接（桌面隐藏：桌面用顶栏齿轮直链） ---------- */
+.nav-theme-link {
+  display: none;
+}
+
+/* ============================================================
+   顶栏设置入口（仅桌面）
+   设置内容已全部迁移到 /setting/ 页，不再有下拉菜单
+   ============================================================ */
+
+/* 尺寸 / 颜色 / hover / focus 与 .nav-search-toggle 保持同一规格 */
+.site-nav .nav-settings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9999px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.site-nav .nav-settings svg {
+  width: 18px;
+  height: 18px;
+}
+
+.site-nav .nav-settings:hover,
+.site-nav .nav-settings[aria-current="page"] {
+  color: var(--blue);
+  background: var(--hover-bg);
+  text-decoration: none;
+}
+
+.site-nav .nav-settings:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* 与左侧搜索圆点之间留出与旧主题菜单相同的呼吸位 */
+html[data-glass="liquid"] .site-header .nav-settings,
+html[data-glass="frost"]  .site-header .nav-settings {
+  margin-left: 8px;
+}
+
+/* 移动端：入口在汉堡面板的「设置」链接里，顶栏不重复显示 */
+@media (max-width: 768px) {
+  .site-nav .nav-settings { display: none; }
+}
+
+/* ---------- 无障碍：尊重系统「减少动态效果」 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-settings { transition: none; }
+}
+
+/* ============================================================
+   悬浮胶囊导航（仅 liquid / frost）
+   ------------------------------------------------------------
+   solid 模式刻意保持「通栏直角白条」，故胶囊规则一律以
+   html[data-glass="liquid"] / [data-glass="frost"] 限定。
+   JS 只负责切 .is-shrunk，风格隔离与降级全部由 CSS 承担。
+   ============================================================ */
+
+/* ---------- 0. 基线：让新增的 .nav-links 包裹层对 solid 完全透明 ----------
+   display:contents 使包裹层自身不产生盒子，其子元素直接成为 .site-nav 的
+   flex 项 —— solid 模式下（含移动端换行）布局与重构前逐像素一致 */
+.nav-links {
+  display: contents;
+}
+
+/* 品牌区：头像 + 名字（solid 下同样显示头像） */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-avatar {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  transition: width var(--nav-dur, 0.5s) var(--nav-ease, ease),
+              height var(--nav-dur, 0.5s) var(--nav-ease, ease);
+}
+
+/* ---------- 1. 胶囊外壳 ---------- */
+html[data-glass="liquid"] .site-header.glass,
+html[data-glass="frost"]  .site-header.glass {
+  /* 令牌：定义在外壳上，后代继承 */
+  --nav-pill-top: 20px;            /* 静止态距顶 */
+  --nav-pill-top-shrunk: 12px;     /* 收缩态距顶 */
+  --nav-pad-y: 8px;                /* 静止态内边距 */
+  --nav-pad-x: 16px;
+  --nav-pad-y-shrunk: 6px;
+  --nav-pad-x-shrunk: 12px;
+  --nav-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --nav-dur: 0.5s;
+  --nav-dur-fast: 0.35s;
+
+  position: fixed;                 /* 脱离文档流，悬浮于插画背景之上 */
+  top: var(--nav-pill-top);
+  left: 50%;
+  transform: translateX(-50%);     /* 水平居中 */
+  width: fit-content;              /* 宽度随内容自适应 → 链接折叠后自然变窄 */
+  max-width: calc(100vw - 32px);
+  --gr-radius: 9999px;             /* 真胶囊（等效需求里的 50px，内容变高也不破）；
+                                      .glass::before/::after 用 inherit，扫光与色散边缘自动跟随圆角 */
+  border-bottom: none;             /* 压过本文件上方的吸顶头下边框 */
+
+  /* 只过渡 top：backdrop-filter 与 transform 同时动画会触发背景重采样瑕疵；
+     这里只动一个 fixed 元素的 top，开销可忽略 */
+  transition: top var(--nav-dur) var(--nav-ease);
+}
+
+/* 收缩态：位置贴近边缘。
+   :not(.has-audio) —— 有音轨时胶囊停在静止位，音乐区留在中间（见 audio.css）。
+   门禁必须加在规则本身：本块特异性已到 (0,5,1)，靠新文件后加载压不住 */
+html[data-glass="liquid"] .site-header.is-shrunk:not(.has-audio),
+html[data-glass="frost"]  .site-header.is-shrunk:not(.has-audio) {
+  top: var(--nav-pill-top-shrunk);
+}
+
+/* 滚动到下方后 hover 临时展开：内容恢复全尺寸，但顶边钉在收缩位。
+   若顶边也跟着回到 20px，胶囊顶边会下移 8px——鼠标恰好停在这 8px 带内时
+   就被甩出胶囊触发 mouseleave，收缩后胶囊又回到鼠标下方，如此 enter/leave
+   反复抖动。钉住顶边后展开态完全包容收缩态，抖动不可能发生。
+   注：JS 在 hover 展开时移除 .is-shrunk 并加上 .is-hovered，二者互斥 */
+html[data-glass="liquid"] .site-header.is-hovered,
+html[data-glass="frost"]  .site-header.is-hovered {
+  top: var(--nav-pill-top-shrunk);
+}
+
+/* ---------- 2. 内层：紧凑内边距（压过 main.css 的 1000px 通栏布局） ---------- */
+html[data-glass="liquid"] .site-header .site-nav,
+html[data-glass="frost"]  .site-header .site-nav {
+  max-width: none;
+  margin: 0;
+  min-height: 0;                   /* 压过 main.css 的 56px */
+  gap: 0;                          /* 间距改由子元素 margin 控制：gap 的过渡在旧 Safari 上不可靠 */
+  padding: var(--nav-pad-y) var(--nav-pad-x);
+  transition: padding var(--nav-dur) var(--nav-ease);
+}
+
+html[data-glass="liquid"] .site-header.is-shrunk:not(.has-audio) .site-nav,
+html[data-glass="frost"]  .site-header.is-shrunk:not(.has-audio) .site-nav {
+  padding: var(--nav-pad-y-shrunk) var(--nav-pad-x-shrunk);
+}
+
+/* 收缩：头像缩小 */
+html[data-glass="liquid"] .site-header.is-shrunk:not(.has-audio) .brand-avatar,
+html[data-glass="frost"]  .site-header.is-shrunk:not(.has-audio) .brand-avatar {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- 3. 品牌文字折叠（桌面与移动端都折叠：移动端收缩态只留头像 + ☰） ----------
+   用 max-width 折叠（可过渡），而非 width:0（auto→0 不可过渡） */
+.brand-text {
+  display: inline-block;
+  max-width: 8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: max-width var(--nav-dur, 0.5s) var(--nav-ease, ease),
+              opacity var(--nav-dur-fast, 0.35s) var(--nav-ease, ease),
+              visibility 0s 0s;
+}
+
+html[data-glass="liquid"] .site-header.is-shrunk .brand-text,
+html[data-glass="frost"]  .site-header.is-shrunk .brand-text {
+  max-width: 0;
+  opacity: 0;
+  /* visibility 延后到淡出播完再翻转：既不截断动画，
+     又把元素移出 Tab 焦点序列（opacity:0 的元素仍可被聚焦） */
+  transition: max-width var(--nav-dur) var(--nav-ease),
+              opacity var(--nav-dur-fast) var(--nav-ease),
+              visibility 0s var(--nav-dur);
+  visibility: hidden;
+}
+
+/* 品牌去掉 main.css 的 active 下划线（胶囊里太局促）：
+   头像 + 蓝色文字已足够表示「当前在首页」。桌面/移动端都生效 */
+html[data-glass="liquid"] .site-header .brand.active,
+html[data-glass="frost"]  .site-header .brand.active { border-bottom: none; }
+
+/* ---------- 4. 桌面端导航链接：胶囊化 + 折叠 ----------
+   整体限定 ≥769px：移动端链接已搬进汉堡面板，若折叠规则在移动端生效，
+   面板打开且页面已滚动时链接会被压成 0 宽 */
+@media (min-width: 769px) {
+  html[data-glass="liquid"] .nav-links,
+  html[data-glass="frost"]  .nav-links {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  html[data-glass="liquid"] .brand,
+  html[data-glass="frost"]  .brand { margin-right: 16px; }   /* 与 .nav-links 的间距 */
+
+  /* 桌面隐藏「设置」链接（移动端在汉堡面板内显示）。
+     带 .site-header 提特异性，压过下方 `.nav-links a` 的 display:inline-block */
+  html[data-glass="liquid"] .site-header .nav-theme-link,
+  html[data-glass="frost"]  .site-header .nav-theme-link { display: none; }
+
+  html[data-glass="liquid"] .nav-links a,
+  html[data-glass="frost"]  .nav-links a {
+    display: inline-block;
+    max-width: 6rem;
+    padding: 6px 12px;
+    margin: 0 6px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    /* 折叠过渡与悬停过渡必须写在同一条 transition 里，否则互相覆盖 */
+    transition: max-width var(--nav-dur) var(--nav-ease),
+                opacity var(--nav-dur-fast) var(--nav-ease),
+                padding var(--nav-dur) var(--nav-ease),
+                margin var(--nav-dur) var(--nav-ease),
+                background 0.2s, color 0.2s,
+                visibility 0s 0s;
+  }
+
+  html[data-glass="liquid"] .site-header.is-shrunk .nav-links a,
+  html[data-glass="frost"]  .site-header.is-shrunk .nav-links a {
+    max-width: 0;
+    opacity: 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
+    visibility: hidden;
+    transition: max-width var(--nav-dur) var(--nav-ease),
+                opacity var(--nav-dur-fast) var(--nav-ease),
+                padding var(--nav-dur) var(--nav-ease),
+                margin var(--nav-dur) var(--nav-ease),
+                background 0.2s, color 0.2s,
+                visibility 0s var(--nav-dur);
+  }
+
+  /* 胶囊里下划线太局促，active 改用圆角底（压过 main.css 的 .site-nav a.active） */
+  html[data-glass="liquid"] .nav-links a.active,
+  html[data-glass="frost"]  .nav-links a.active {
+    border-bottom: none;
+    background: var(--hover-bg);
+  }
+
+  /* 品牌同理去掉下划线：头像 + 蓝色文字已足够表示「当前在首页」 */
+
+  /* 压过 main.css 的 .site-nav .nav-about{margin-left:auto}（现由 .nav-links 分组承担） */
+  html[data-glass="liquid"] .nav-links .nav-about,
+  html[data-glass="frost"]  .nav-links .nav-about { margin-left: 0; }
+}
+
+/* ---------- 5. 为 fixed 胶囊让出文档流空间 ---------- */
+html[data-glass="liquid"] body,
+html[data-glass="frost"]  body { padding-top: 88px; }
+
+/* ---------- 6. 汉堡按钮：桌面隐藏（移动端见下） ---------- */
+.nav-toggle { display: none; }
+
+/* ============================================================
+   移动端（≤768px，仅 liquid / frost）：胶囊 + 汉堡面板
+   solid 模式不进入此块，保持原有的换行通栏导航
+   ============================================================ */
+@media (max-width: 768px) {
+  html[data-glass="liquid"] .site-header.glass,
+  html[data-glass="frost"]  .site-header.glass {
+    width: calc(100% - 24px);      /* 同 iOS Safari */
+    max-width: 420px;
+    /* 过渡列表整条重写：上方 519-525 行只列了 top，这里补 max-width。
+       收窄必须走 max-width 而非 width——width 是视口相关值、被 max-width 钳住，
+       过渡它会在 445~768px 视口下前 ~41% 卡在 420px 不动再突缩。
+       只动 top 与 max-width，不碰 transform（与 backdrop-filter 同时动画会重采样瑕疵） */
+    transition: top var(--nav-dur) var(--nav-ease),
+                max-width var(--nav-dur) var(--nav-ease);
+  }
+
+  html[data-glass="liquid"] .site-header .site-nav,
+  html[data-glass="frost"]  .site-header .site-nav {
+    justify-content: space-between;
+    /* 压过 main.css 移动端基线的 flex-wrap:wrap：
+       灵动岛收缩态只有 44px 宽，允许换行会把四个控件叠成多行、把胶囊撑高一倍。
+       展开态下所有控件本来就能排进一行，改 nowrap 不产生任何视觉变化 */
+    flex-wrap: nowrap;
+    padding: 8px 12px;
+  }
+
+  html[data-glass="liquid"] body,
+  html[data-glass="frost"]  body { padding-top: 80px; }
+
+  html[data-glass="liquid"] .brand,
+  html[data-glass="frost"]  .brand { margin-right: 0; }
+
+  /* —— 链接组 → 下拉面板 ——
+     用实底 var(--card)，与搜索/音乐面板的做法一致：
+     玻璃外壳内部再套 backdrop-filter 会以「已过滤的父层」为背景，观感差且开销高；
+     且父级的 backdrop-filter 会成为 fixed 后代的包含块，故面板只能用 absolute
+     （不能 fixed 到视口） */
+  html[data-glass="liquid"] .site-header .nav-links,
+  html[data-glass="frost"]  .site-header .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 10;                   /* 需 > .glass::before(3) / ::after(2) */
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
+  }
+
+  html[data-glass="liquid"] .site-header.nav-open .nav-links,
+  html[data-glass="frost"]  .site-header.nav-open .nav-links { display: flex; }
+
+  html[data-glass="liquid"] .site-header .nav-links a,
+  html[data-glass="frost"]  .site-header .nav-links a {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border-bottom: none;
+  }
+
+  html[data-glass="liquid"] .site-header .nav-links a.active,
+  html[data-glass="frost"]  .site-header .nav-links a.active { background: var(--hover-bg); }
+
+  /* 设置链接：面板内的普通一行（与桌面隐藏规则同特异性，靠媒体查询互斥；
+     不改本文件既有的 solid 移动端规则） */
+  html[data-glass="liquid"] .site-header .nav-theme-link,
+  html[data-glass="frost"]  .site-header .nav-theme-link { display: block; margin: 0; }
+
+  /* —— 汉堡按钮 —— */
+  html[data-glass="liquid"] .nav-toggle,
+  html[data-glass="frost"]  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    cursor: pointer;
+    flex: none;
+  }
+
+  html[data-glass="liquid"] .nav-toggle:hover,
+  html[data-glass="frost"]  .nav-toggle:hover { background: var(--hover-bg); }
+
+  html[data-glass="liquid"] .nav-toggle:focus-visible,
+  html[data-glass="frost"]  .nav-toggle:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  html[data-glass="liquid"] .nav-toggle-bar,
+  html[data-glass="frost"]  .nav-toggle-bar {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform 0.3s var(--nav-ease), opacity 0.2s;
+  }
+
+  /* 展开时三条横线变 ✕ */
+  html[data-glass="liquid"] .site-header.nav-open .nav-toggle-bar:nth-child(1),
+  html[data-glass="frost"]  .site-header.nav-open .nav-toggle-bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  html[data-glass="liquid"] .site-header.nav-open .nav-toggle-bar:nth-child(2),
+  html[data-glass="frost"]  .site-header.nav-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
+  html[data-glass="liquid"] .site-header.nav-open .nav-toggle-bar:nth-child(3),
+  html[data-glass="frost"]  .site-header.nav-open .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* ==========================================================
+     灵动岛：收缩态把移动端胶囊也收窄，只留头像
+     ----------------------------------------------------------
+     全部限定在「≤768px + liquid/frost」内，solid 与 ≥769px 不受影响。
+     所有收缩态规则都带 :not(.is-searching)：本块特异性最高到 (0,5,1)，不加门禁
+     会压过 search.css 的 .site-header.is-searching .nav-search (0,3,0) 把搜索框
+     压扁——靠加载顺序救不了。
+     :not(.has-audio) 同理（见 audio.css）：有音轨时胶囊不收缩，音乐区要留在中间。
+     两个例外都只能加在规则本身，靠 audio.css 后加载压不住 (0,5,1)
+     ========================================================== */
+
+  /* —— 裁剪层 ——
+     .site-nav 静态定位、只包 flex 内容，是唯一安全的裁剪层：
+     .nav-links 面板是 abspos，其包含块 .site-header 位于 .site-nav 之上，
+     按 CSS 2.1 §11.1.1「abspos 不被位于自身与其包含块之间的祖先裁剪」天然逃逸，
+     所以放这里既能裁掉收窄时溢出的控件，又不会裁掉汉堡下拉面板 */
+  html[data-glass="liquid"] .site-header .site-nav,
+  html[data-glass="frost"]  .site-header .site-nav {
+    overflow: hidden;
+    border-radius: var(--gr-radius);   /* 裁切边界跟随胶囊圆角，避免方角咬掉头像 */
+  }
+
+  html[data-glass="liquid"] .site-header.nav-open .site-nav,
+  html[data-glass="frost"]  .site-header.nav-open .site-nav { overflow: visible; }
+
+  /* —— 外壳：收缩态收窄 ——
+     44px = 内边距 12×2 + 缩小后头像 20px；内容盒正好 20px，头像恰好居中。
+     有音轨时也不收窄：音乐区要留在中间，且两条 :not() 门禁缺一不可 */
+  html[data-glass="liquid"] .site-header.is-shrunk:not(.is-searching):not(.has-audio),
+  html[data-glass="frost"]  .site-header.is-shrunk:not(.is-searching):not(.has-audio) {
+    max-width: 44px;
+  }
+
+  /* —— 内容折叠：右侧两个控件收掉，只留头像 ——
+     .brand-text 已由本文件上方的全局规则折叠，无需重复。
+     只在收缩方向声明 transition：展开方向不声明、属性瞬时复位，由胶囊变宽的过程
+     把内容从圆角下刷出来，顺带避免覆盖 search.css 里 .nav-search 的 width 过渡。
+     visibility 必须延迟翻转：overflow:hidden 是可滚容器，被裁掉的控件若仍可聚焦，
+     焦点会触发容器滚动把整个胶囊内容推歪 */
+  html[data-glass="liquid"] .site-header.is-shrunk:not(.is-searching):not(.has-audio) .nav-search,
+  html[data-glass="frost"]  .site-header.is-shrunk:not(.is-searching):not(.has-audio) .nav-search,
+  html[data-glass="liquid"] .site-header.is-shrunk:not(.is-searching):not(.has-audio) .nav-music-picker,
+  html[data-glass="frost"]  .site-header.is-shrunk:not(.is-searching):not(.has-audio) .nav-music-picker,
+  html[data-glass="liquid"] .site-header.is-shrunk:not(.is-searching):not(.has-audio) .nav-toggle,
+  html[data-glass="frost"]  .site-header.is-shrunk:not(.is-searching):not(.has-audio) .nav-toggle {
+    max-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;               /* border-box 下 max-width 会被 padding 撑住 */
+    padding-right: 0;
+    opacity: 0;
+    overflow: hidden;              /* 裁掉按钮内的图标 / 汉堡横线 */
+    visibility: hidden;
+    transition: max-width var(--nav-dur) var(--nav-ease),
+                margin var(--nav-dur) var(--nav-ease),
+                padding var(--nav-dur) var(--nav-ease),
+                opacity var(--nav-dur-fast) var(--nav-ease),
+                visibility 0s var(--nav-dur);
+  }
+
+  /* —— 搜索 + 汉堡靠右成组 ——
+     auto 外边距先于 justify-content 分配自由空间，于是品牌留在左侧、
+     搜索被推到汉堡紧邻处（此时 space-between 已无事可做）。
+     特异性写到 (0,4,1) 是为了压过 search.css 里 .nav-search 的 margin-left:8px
+     (0,3,1)——本文件先加载，同级比顺序赢不了 */
+  html[data-glass="liquid"] .site-header .site-nav .nav-search,
+  html[data-glass="frost"]  .site-header .site-nav .nav-search {
+    margin-left: auto;
+    margin-right: 4px;             /* 两个 34px 圆点之间的呼吸位 */
+  }
+}
+
+/* ---------- 无障碍：尊重系统「减少动态效果」 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-glass="liquid"] .site-header.glass,
+  html[data-glass="frost"]  .site-header.glass,
+  html[data-glass="liquid"] .site-header .site-nav,
+  html[data-glass="frost"]  .site-header .site-nav,
+  .brand-avatar,
+  .brand-text,
+  html[data-glass="liquid"] .nav-links a,
+  html[data-glass="frost"]  .nav-links a,
+  .nav-toggle-bar,
+  .nav-music-picker {
+    transition: none !important;
+  }
+}

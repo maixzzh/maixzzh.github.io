@@ -107,11 +107,13 @@ html[data-theme="dark"] {
 }
 
 /* ============================================================
-   玻璃不透明度档位：JS 只写 <html data-glass-opacity="40|…|99">，
+   玻璃不透明度档位：JS 只写 <html data-glass-opacity="20|…|99">，
    这里映射为统一的 --glass-alpha。
    liquid 上限 90、frost 上限 99；99 在 liquid 下由 JS 和下方防御
    规则双重钳制。纯色模式不参与，浮层恢复到固定实底值。
    ============================================================ */
+html[data-glass-opacity="20"] { --glass-alpha: 0.20; }
+html[data-glass-opacity="30"] { --glass-alpha: 0.30; }
 html[data-glass-opacity="40"] { --glass-alpha: 0.40; }
 html[data-glass-opacity="50"] { --glass-alpha: 0.50; }
 html[data-glass-opacity="60"] { --glass-alpha: 0.60; }

@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator>
+  <link href="https://maixzzh.github.io/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://maixzzh.github.io/" rel="alternate" type="text/html" hreflang="zh-CN" />
+  <updated>2026-12-05T20:58:27+08:00</updated>
+  <id>https://maixzzh.github.io/feed.xml</id>
+  <title type="html">张麦轩</title>
+  <subtitle>个人博客</subtitle>
+  
+    <entry>
+      
+      <title type="html">博客更新报告</title>
+      <link href="https://maixzzh.github.io/2026/12/04/update/" rel="alternate" type="text/html" title="博客更新报告" />
+      <published>2026-12-04T00:00:00+08:00</published>
+      <updated>2026-12-04T00:00:00+08:00</updated>
+      <id>https://maixzzh.github.io/2026/12/04/update</id>
+      <content type="html" xml:base="https://maixzzh.github.io/2026/12/04/update/"><![CDATA[<p>这次更新主要把设置从顶栏的「灵动岛」里搬了出来，另外加了一个我一直想要的功能：自己调玻璃的不透明度。</p>
+
+<h1 id="设置页独立">设置页独立</h1>
+
+<p>之前颜色模式和透明模式藏在顶栏右侧的调色盘菜单里，手机端则要从汉堡菜单里找「设置」。现在统一收进独立页面：</p>
+
+<ul>
+  <li>桌面端：顶栏右侧的调色盘换成了齿轮图标，点一下直接进入 <code class="language-plaintext highlighter-rouge">/setting/</code>；</li>
+  <li>手机端：汉堡菜单里的「设置」也指向 <code class="language-plaintext highlighter-rouge">/setting/</code>；</li>
+  <li>旧地址 <code class="language-plaintext highlighter-rouge">/theme/</code> 会自动跳到 <code class="language-plaintext highlighter-rouge">/setting/</code>，之前存的书签不用改。</li>
+</ul>
+
+<p>设置页现在有三组选项：颜色模式（浅色 / 深色 / 自动）、透明模式（液态 / 模糊 / 纯色）和不透明度。</p>
+
+<h1 id="新增不透明度">新增：不透明度</h1>
+
+<p>下拉菜单提供 20%、30%、40%、50%、60%、70%、80%、90%、99% 九档，会根据当前模式限制上限：</p>
+
+<ul>
+  <li><strong>Liquid Glass（液态）</strong>：最高 90%。99% 会显示为不可选；如果之前在模糊模式选了 99%，切回液态时会自动降到 90%。</li>
+  <li><strong>高斯模糊（模糊）</strong>：最高 99%。</li>
+  <li><strong>纯色</strong>：不使用玻璃效果，这一项会禁用并给出提示。</li>
+</ul>
+
+<p>首次使用时会按模式使用默认档位（液态 40%、模糊 80%），之后的选择会保存在浏览器的本地存储里，刷新或下次访问自动恢复。切换模式、颜色主题时也会即时生效。</p>
+
+<p>不透明度目前作用于顶栏、玻璃卡片，以及搜索、音乐、私密文章分享这些浮层。文章正文的阅读底色保持固定，避免调得太透明后影响阅读。</p>
+
+<h1 id="顺手清理">顺手清理</h1>
+
+<ul>
+  <li>删掉了原来顶栏两级主题菜单的 JavaScript 和对应样式；</li>
+  <li>搜索框展开时，设置入口会像原来的主题菜单一样自动让位；</li>
+  <li>检查了桌面端、390px 手机端和深色模式下的布局，没有横向溢出；</li>
+  <li>更新了 README 里的功能说明。</li>
+</ul>
+
+<p>如果觉得设置没有生效，可以先检查浏览器是否禁用了本地存储；清掉站点数据后会恢复到默认档位。后面如果想加更多档位，或者把文章正文也纳入调节范围，可以继续加。</p>]]></content>
+      
+      
+        <category term="Live" />
+      
+      
+      
+        <summary type="html"><![CDATA[这次更新主要把设置从顶栏的「灵动岛」里搬了出来，另外加了一个我一直想要的功能：自己调玻璃的不透明度。]]></summary>
+      
+    </entry>
+  
+    <entry>
+      
+      <title type="html">KDE美化笔记：仿Longhorn</title>
+      <link href="https://maixzzh.github.io/2026/09/28/kde/" rel="alternate" type="text/html" title="KDE美化笔记：仿Longhorn" />
+      <published>2026-09-28T00:00:00+08:00</published>
+      <updated>2026-09-28T00:00:00+08:00</updated>
+      <id>https://maixzzh.github.io/2026/09/28/kde</id>
+      <content type="html" xml:base="https://maixzzh.github.io/2026/09/28/kde/"><![CDATA[<p>最近又从Hyprland回到KDE了，好用是好用但就是有些地方用不习惯。但是以我的倔脾气是不可能忍受KDE的微风主题的。所以我打算自己开工将KDE来一个浅度美化。</p>
+
+<p>先介绍一下环境：</p>
+
+<ul>
+  <li><strong>发行版</strong>：Manjaro</li>
+  <li><strong>桌面环境</strong>：KDE（KDE Plasma 6.7.4）</li>
+  <li><strong>屏幕分辨率</strong>：1920x1080，缩放100%</li>
+</ul>
+
+<p><img src="https://pic3.zhimg.com/v2-ba723dd4f281ba8f113542946b880060_r.jpg" alt="" /></p>
+
+<p>（🔺上面是运行<code class="language-plaintext highlighter-rouge">fastfetch</code>的结果）</p>
+
+<p>这里我的目标是将其美化为类似于Windows Vista Beta（Build 5112）的样式<sup>不过要说像其实我觉得更像08年那阵很火的各路盗版Ghost XP，不过都差不多嘛，因为当年基本上Ghost XP也都是往Longhorn上靠的</sup></p>
+
+<p><img src="https://pica.zhimg.com/v2-34a119a2ee7d921a3a46891285fab700_1440w.jpg" alt="" /></p>
+
+<p>（🔺真实的longhorn长这样）</p>
+
+<p>个人的思路如下</p>
+
+<p>先下载全局主题WinXPconcept，这是我们大体布局的基础，但远远还不够，后续还要进行修改：</p>
+
+<ul>
+  <li>应用程序外观样式选择“MS Windows 9x风格”</li>
+  <li>Plasma外观样式你需要先下载“WVista样式”，接着应用</li>
+  <li>窗口装饰：使用“Expose Air”样式</li>
+  <li>图标你随便找一个Windows XP的图标即可</li>
+  <li>指针也是同理，我用的方案是“Modern XP”</li>
+  <li>欢迎屏幕WinXPconcept的方案即可</li>
+</ul>
+
+<p>接着面板设置，这里是在1920x1080屏幕下的效果，如果你用的是更高分辨率屏幕或者更高缩放的话可以适当的调整</p>
+
+<ul>
+  <li>面板高度设为32</li>
+  <li>禁用悬浮，让面板填满屏幕宽度</li>
+  <li>数字时钟文字大小设置为7pt</li>
+  <li>应用程序启动器的文字标签：“开始”</li>
+</ul>
+
+<p>最终效果</p>
+
+<p><img src="https://pic4.zhimg.com/v2-09c2ce21d6a8702276c5aae14892f4ff_1440w.jpg" alt="" /></p>
+
+<p><img src="https://pica.zhimg.com/v2-5e6ebc0978ebaa13627bc1ab3dce3572_1440w.jpg" alt="" /></p>
+
+<p><img src="https://pic1.zhimg.com/v2-db65e7e2e219e4d49da38787793b2b66_1440w.jpg" alt="" /></p>
+
+<p><img src="https://pic3.zhimg.com/v2-66ed7243b9afb13bd7781d4f662272ea_1440w.jpg" alt="" /></p>
+
+<p><img src="https://pic3.zhimg.com/v2-b165466f03db550627840ccffa0de2c6_1440w.jpg" alt="" /></p>
+
+<p><img src="https://pic2.zhimg.com/v2-5a4d3748c9bc8663e98b951a70e67cab_r.jpg" alt="" /></p>]]></content>
+      
+      
+        <category term="Geek" />
+      
+      
+      
+        <summary type="html"><![CDATA[最近又从Hyprland回到KDE了，好用是好用但就是有些地方用不习惯。但是以我的倔脾气是不可能忍受KDE的微风主题的。所以我打算自己开工将KDE来一个浅度美化。]]></summary>
+      
+    </entry>
+  
+    <entry>
+      
+      <title type="html">搭建一个博客</title>
+      <link href="https://maixzzh.github.io/2026/09/24/blog/" rel="alternate" type="text/html" title="搭建一个博客" />
+      <published>2026-09-24T00:00:00+08:00</published>
+      <updated>2026-09-24T00:00:00+08:00</updated>
+      <id>https://maixzzh.github.io/2026/09/24/blog</id>
+      <content type="html" xml:base="https://maixzzh.github.io/2026/09/24/blog/"><![CDATA[<p>最近心血来潮，打算造一个个人博客出来。主要原因是我们学校的老班总是会偷偷视奸我们的朋友圈（包括但不限于在同学里面安插卧底之类的）。</p>
+
+<p><strong>这种危害言论自由的行为我怎么可能容忍呢？！这不是你MaxZ的作风啊</strong></p>
+
+<p>于是乎这个个人博客横空出世，再加上是github.io的域名，我觉得没点实力应该是没办法直接访问的。</p>
+
+<blockquote>
+  <p>（除非老班用的是bing或者Google，要不然给她一百万年也搜不到这里）</p>
+
+  <p>什么？你说同学会转发？难不倒我，我还实现了私密文章，只有特定形式的链接才有可能暂时性成功访问</p>
+</blockquote>
+
+<h1 id="博客亮点">博客亮点</h1>
+
+<p>原本想着手搓一个，结果看到高昂的成本和工作量…算了，立刻劝退。</p>
+
+<p>所以我只能去知乎上看看有没有好的模板安利一下了，结果发现还真有：</p>
+
+<p>——<a href="https://www.zhihu.com/question/19759810/answer/2072421258734613705">Minima Plus</a></p>
+
+<p><img src="/assets/BlogIntroduction/截图%202026-09-25%2006-47-11.png" alt="" /></p>
+
+<p>细看回答，支持Liquid Glass、支持LaTex公式渲染、支持深色模式和浅色模式自由切换，这对谁来说不迷糊？</p>
+
+<p>很快啊，啪的一下关注了这个博主，然后啪的一下fork了这个主题。但是这个主题在我手头上还是不符合我的口味的</p>
+
+<p>于是我在9月21日到25日之间做了以下改进</p>
+
+<ul>
+  <li>将顶栏改成了悬浮胶囊的样式，其中悬浮胶囊可以自由伸缩</li>
+  <li>添加了搜索功能，顶栏和首页各有一个</li>
+</ul>
+
+<h1 id="展示实力">展示实力</h1>
+
+<p>这是我的最终成品，我个人感觉效果还是非常不错的。</p>
+
+<p><img src="/assets/BlogIntroduction/截图%202026-09-25%2006-53-00.png" alt="" /></p>
+
+<p><img src="/assets/BlogIntroduction/截图%202026-09-25%2006-36-25.png" alt="" /></p>
+
+<p><img src="/assets/BlogIntroduction/截图%202026-09-25%2006-54-12.png" alt="" /></p>
+
+<p><img src="/assets/BlogIntroduction/截图%202026-09-25%2006-54-38.png" alt="" /></p>
+
+<p><img src="/assets/BlogIntroduction/截图%202026-09-25%2006-54-52.png" alt="" /></p>
+
+<p>接着相较于原版，我去除了原本右侧B站、微博和知乎的图标（主要原因是太丑了……）</p>
+
+<h1 id="如何使用">如何使用</h1>
+
+<p>如果你也想使用这个博客的主题，那么：</p>
+
+<ol>
+  <li>先到<a href="https://github.com/maixzzh/maixzzh.github.io">GitHub</a>上Fork本主题</li>
+  <li>接着，将fork的主题名称修改为<code class="language-plaintext highlighter-rouge">(GitHub用户名).github.io</code></li>
+  <li>到你fork以后的主题：点击<code class="language-plaintext highlighter-rouge">Code</code>（一个绿色按钮），然后在Clone一栏，有一个复制图标：点击它，剪贴板里会有这个结果(<code class="language-plaintext highlighter-rouge">https://github.com/(username)/(username).github.io.git</code>)</li>
+  <li>在本地终端中敲上<code class="language-plaintext highlighter-rouge">git clone</code>，接着复制方才剪贴板里的链接</li>
+  <li>最后直接将你的文章上传至<code class="language-plaintext highlighter-rouge">_posts</code>文件夹即可。</li>
+</ol>
+
+<p>注意写文章的格式，记得在文章之前加上</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s2">"</span><span class="s">文章标题"</span>
+<span class="na">d</span><span class="pi">:</span> <span class="s">文章描述</span>
+<span class="na">tags</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">随笔</span><span class="pi">]</span>
+<span class="nn">---</span>
+<span class="s">正文</span>
+</code></pre></div></div>
+
+<p>文件名要求是<code class="language-plaintext highlighter-rouge">2026-09-25-my-post.md</code>。</p>]]></content>
+      
+      
+        <category term="Live" />
+      
+      
+      
+        <summary type="html"><![CDATA[最近心血来潮，打算造一个个人博客出来。主要原因是我们学校的老班总是会偷偷视奸我们的朋友圈（包括但不限于在同学里面安插卧底之类的）。]]></summary>
+      
+    </entry>
+  
+    <entry>
+      
+      <title type="html">音乐收藏</title>
+      <link href="https://maixzzh.github.io/2026/09/21/music/" rel="alternate" type="text/html" title="音乐收藏" />
+      <published>2026-09-21T00:00:00+08:00</published>
+      <updated>2026-09-21T00:00:00+08:00</updated>
+      <id>https://maixzzh.github.io/2026/09/21/music</id>
+      <content type="html" xml:base="https://maixzzh.github.io/2026/09/21/music/"><![CDATA[<p>这里主要是当做收藏夹使用，平时听到一些我喜欢的歌都会往这里放。中文英文都有，懒得存本地所以我就直接放个网页框架</p>
+
+<h1 id="我相信---杨培安">我相信 - 杨培安</h1>
+
+<audio controls="" preload="metadata" src="/music/我相信.mp3"></audio>
+
+<h1 id="wake">Wake</h1>
+
+<audio controls="" preload="metadata" src="/music/Wake (Studio).mp3"></audio>
+
+<h1 id="梦中的婚礼钢琴">梦中的婚礼（钢琴）</h1>
+
+<audio controls="" preload="metadata" src="/music/Richard Clayderman - 梦中的婚礼.mp3"></audio>
+
+<h1 id="暖暖---梁静茹">暖暖 - 梁静茹</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=1006456233&amp;bvid=BV15x4y1s79w&amp;cid=1635754320&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="明天你好---牛奶咖啡">明天你好 - 牛奶咖啡</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=760937001&amp;bvid=BV1m64y1k7rQ&amp;cid=347899048&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<p>同时，我认为UP主<a href="https://space.bilibili.com/313580179">@九三的耳朵不是特别好</a>以及<a href="https://space.bilibili.com/651386960">@潜影阿_</a>唱的也不错：</p>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=114657087985034&amp;bvid=BV1CRT6zpEsx&amp;cid=30416636538&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="flower-dance-花之舞">Flower Dance 花之舞</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=117303911913601&amp;bvid=BV1kaeB6eEXj&amp;cid=42060156194&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="快乐的扑满">快乐的扑满</h1>
+
+<blockquote>
+  <p>这首歌我小时候倒是挺爱听</p>
+</blockquote>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=116530750686313&amp;bvid=BV1LQRhBnEAr&amp;cid=38148113058&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="我的未来式">我的未来式</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=116300030414665&amp;bvid=BV1bRXABoEmm&amp;cid=37016831189&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="刚好遇见你---李玉刚">刚好遇见你 - 李玉刚</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=116617321121858&amp;bvid=BV18rGt6wE2i&amp;cid=38593169096&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="夜空中最亮的星">夜空中最亮的星</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=350747421&amp;bvid=BV15R4y1Y7V1&amp;cid=977374930&amp;autoplay=0&amp;p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="起风了">起风了</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=606569432&amp;bvid=BV1Z84y1476V&amp;cid=933639992&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="有点甜">有点甜</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=531642821&amp;bvid=BV15u411H7kP&amp;cid=1219238397&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="平凡之路">平凡之路</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=116696878680791&amp;bvid=BV1wT7C6uEG9&amp;cid=38880150330&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="骄傲的少年">骄傲的少年</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=739814406&amp;bvid=BV16k4y1Y7co&amp;cid=1088833007&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="今天你要嫁给我">今天你要嫁给我</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=1652199394&amp;bvid=BV1jj421d7Zf&amp;cid=1481355107&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="凤凰花开的路口">凤凰花开的路口</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=656937159&amp;bvid=BV14h4y197S9&amp;cid=1151620917&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="爱情闯进门">爱情闯进门</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=115053483267384&amp;bvid=BV16QYhz9E2R&amp;cid=31794004479&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="way-back-home">Way back home</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=740740018&amp;bvid=BV14k4y1E7Fc&amp;cid=1114962825&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="反乌托邦">反乌托邦</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=113940616973177&amp;bvid=BV1CVPoeNEq4&amp;cid=28202894537&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="c418---minecraft">C418 - Minecraft</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=115807350758018&amp;bvid=BV1qYvYBkE9x&amp;cid=35072247031&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+<h1 id="take-me-hand">Take Me Hand</h1>
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&amp;aid=780429003&amp;bvid=BV1H24y137am&amp;cid=1035743286&amp;p=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>]]></content>
+      
+      
+        <category term="音乐" />
+      
+      
+      
+        <summary type="html"><![CDATA[这里主要是当做收藏夹使用，平时听到一些我喜欢的歌都会往这里放。中文英文都有，懒得存本地所以我就直接放个网页框架]]></summary>
+      
+    </entry>
+  
+    <entry>
+      
+      <title type="html">csp2026初赛游记</title>
+      <link href="https://maixzzh.github.io/2026/09/19/cspyj/" rel="alternate" type="text/html" title="csp2026初赛游记" />
+      <published>2026-09-19T00:00:00+08:00</published>
+      <updated>2026-09-19T00:00:00+08:00</updated>
+      <id>https://maixzzh.github.io/2026/09/19/cspyj</id>
+      <content type="html" xml:base="https://maixzzh.github.io/2026/09/19/cspyj/"><![CDATA[<p>原文首发于</p>
+
+<ul>
+  <li><a href="https://zhuanlan.zhihu.com/p/2084781698320024135">知乎专栏</a></li>
+  <li><a href="https://www.bilibili.com/opus/1249801656032296976">B站专栏</a></li>
+</ul>
+
+<p>【CSP 2026初赛游记】今天是2026年9月19日夜间，坐标青岛，我结束了来自CCF的CSP-J/S Round1轮审判。剩下的就交给天意了。</p>
+
+<p>这个是原题的题面：</p>
+
+<p><a href="https://link.zhihu.com/?target=https%3A//www.luogu.com.cn/discuss/1380094">CSP-J/S 2026 初赛集中讨论帖【更新 S 组题面+答案】</a></p>
+
+<p>先来说说我做题时的感受吧：在上午9:30刚发下卷子的时候，我迅速扫了一眼试卷。发现阅读程序都前两道第一道没有我不认识的行或者语句，第二道我一眼看懂了代码（高精度加法的模板改都不改一下的吗……）除了第三道递归没看懂以外。你看啊，没有你看不懂的<a href="https://zhida.zhihu.com/search?content_id=283969115&amp;content_type=Article&amp;match_order=1&amp;q=STL%E5%87%BD%E6%95%B0&amp;zhida_source=entity">STL函数</a>，这会出什么事情呢？！第二道题代码虽然很长，但你一下子就看懂了，不用当人肉CPU，又会出什么问题呢？!</p>
+
+<p>再来看选择题：一眼望去，没有考我太多图论或者二叉树的东西，当时我的嘴角比AK还难压。</p>
+
+<p><img src="https://pic1.zhimg.com/v2-c75580dbc4a458bdbdb20f5be42c1f4a_1440w.jpg" alt="" /></p>
+
+<p>（此时的我就像图中的这架波音747）</p>
+
+<p>接着呢，我就行如流水般答完了全卷（丝毫没有意识到可能要出事），除了第三道的那个递归题我大脑不好，压不了几个栈，所以凭感觉做的。总的来讲还不错</p>
+
+<p>下午就是S组（山东CCF终于让两个组都报了），放眼望去：阅读程序题第一题和第三题的代码我都能看得懂，且都能模拟得出来，再看看选择题：相较于2025年，终于有道题是我能做出来的了！这波岂不是十拿九稳？并且这次CCF居然编译过了以后才给我们送上题目，真的是进步很大，值得表扬！～（阴阳怪气）</p>
+
+<p><img src="https://pic2.zhimg.com/v2-d1e57414df2eb18d759f0080f70e6119_1440w.jpg" alt="" /></p>
+
+<p><a href="https://link.zhihu.com/?target=https%3A//www.bilibili.com/video/BV1y4poz6EEa/%3Fcid%3D25865818561%26p%3D1%26spm_id_from%3D333.1369.0.0">大型纪录片《CSP 2025初赛传奇》_哔哩哔哩_bilibili</a></p>
+
+<p>接着：啪的一下，很快啊！题解就出来了，BUT！惨不忍睹……全卷就只有一道大题是全对的，那就是这一道题</p>
+
+<p><img src="https://pica.zhimg.com/v2-37474858f11efc944b7478e20082b4b6_1440w.jpg" alt="" /></p>
+
+<p>接着就是大家最喜欢的事后诸葛亮环节～</p>
+
+<p>首先就是这一题</p>
+
+<p><img src="https://pic4.zhimg.com/v2-382f3683b36b038181ea2e19d0c01bf9_1440w.jpg" alt="" /></p>
+
+<p>大家是不是觉得很简单？我做题的时候也觉得，于是真的就在草稿纸上列出了100以内既能被3整除也能被5整除的数。但我就是忘记做了这件事：把能同时被3和5整除的数去重（15、45之类的数算了两遍），痛失2分</p>
+
+<p>接着</p>
+
+<p><img src="https://pic3.zhimg.com/v2-769ddc57b306bdf9c7796dc13a8b2430_1440w.jpg" alt="" /></p>
+
+<p>看到这道题我心里窃喜，还好前一天复习了这个知识点（<a href="https://zhida.zhihu.com/search?content_id=283969115&amp;content_type=Article&amp;match_order=1&amp;q=%E6%8F%A1%E6%89%8B%E5%AE%9A%E7%90%86&amp;zhida_source=entity">握手定理</a>秒了），但是：注意审题——【无向图】，按照一般方法行云流水算出36以后，你还得除以2。我考，这么坑？算完分只有60分（值得一提的是去年青岛CSP-J1轮过线分就是60），我感觉真的挺悬的…</p>
+
+<p><img src="https://pic1.zhimg.com/v2-5bfcd7512396465863f4528a6eae2770_1440w.jpg" alt="" /></p>
+
+<p>总的来讲，本来以为会比去年简单点，结果呵呵。。。等着吧</p>]]></content>
+      
+      
+        <category term="考试游记" />
+      
+      
+      
+        <summary type="html"><![CDATA[原文首发于]]></summary>
+      
+    </entry>
+  
+</feed>
