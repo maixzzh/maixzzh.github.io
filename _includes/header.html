@@ -14,13 +14,13 @@
       <a href="{{ "/tags/" | relative_url }}" class="{% if current == "/tags/" %}active{% endif %}">标签</a>
       <a class="nav-about {% if current == "/about/" %}active{% endif %}" href="{{ "/about/" | relative_url }}">关于</a>
       <!-- 桌面隐藏（原样）；移动端作为面板最后一行 -->
-      <a class="nav-theme-link {% if current == "/theme/" %}active{% endif %}" href="{{ "/theme/" | relative_url }}">设置</a>
+      <a class="nav-theme-link {% if current == "/setting/" %}active{% endif %}" href="{{ "/setting/" | relative_url }}">设置</a>
     </div>
 
     <!-- 中：音乐区（本页有音轨时才出现）。播放期间顶掉上面 .nav-links 的位置，
          两侧图标（头像 / 搜索 / 设置或汉堡）全部保留，形态对齐 iOS 灵动岛。
          必须是 .site-nav 的直接子元素，理由同下面的 .nav-search：放进 .nav-links
-         会被移动端汉堡面板吞掉，放进 .theme-menu 会跟着 display:none 一起消失。
+         会被移动端汉堡面板吞掉，放进 .nav-settings 会跟着 display:none 一起消失。
          两个 .audio-toggle 图标是全站唯一真源 —— audio-player.js 用 cloneNode
          取它们给文章内播放器用，省得同一份路径在 JS 里再写一遍。
          显隐走 CSS 的 max-width 过渡，这里不写 hidden 属性（那会让胶囊宽度硬跳） -->
@@ -54,7 +54,7 @@
       </button>
     </div>
 
-    <!-- 中：选歌（背景音乐）。常驻显示，未播放时也能点；视觉顺序是 ♪ 🔍 🎨。
+    <!-- 中：选歌（背景音乐）。常驻显示，未播放时也能点；视觉顺序是 ♪ 🔍 ⚙。
          必须是 .site-nav 的直接子元素（理由同下面的 .nav-search），且紧贴
          .nav-search 之前 —— music.css 用相邻兄弟选择器让它接手移动端那份
          margin-left:auto，把 ♪🔍☰ 成组推到右侧。
@@ -73,7 +73,7 @@
 
     <!-- 搜索：静止是一个 34px 圆点，点击拉伸成输入框（iOS 26 风格）。
          必须是 .site-nav 的直接子元素——放进 .nav-links 会在移动端被汉堡面板吞掉，
-         放进 .theme-menu 会跟着移动端 display:none 一起消失 -->
+         放进 .nav-settings 会跟着移动端 display:none 一起消失 -->
     <div class="nav-search" id="nav-search">
       <button type="button" class="nav-search-toggle" id="nav-search-toggle"
               aria-label="搜索文章" aria-expanded="false" aria-controls="nav-search-layer">
@@ -88,43 +88,19 @@
       <button type="button" class="nav-search-close" id="nav-search-close" aria-label="关闭搜索">✕</button>
     </div>
 
-    <!-- 右：主题菜单（桌面）。触发器只留调色盘图标，无障碍名由 aria-label 承担；
+    <!-- 右：设置入口（桌面）。只留齿轮图标，无障碍名由 aria-label 承担；
          尺寸/颜色/hover/focus 与左侧 .nav-search-toggle 逐像素一致。
-         .theme-menu-trigger 类名与 aria-expanded 由 theme-menu.js 依赖，不可改 -->
-    <div class="theme-menu" id="theme-menu">
-      <button type="button" class="theme-menu-trigger" id="theme-menu-trigger"
-              aria-haspopup="menu" aria-expanded="false"
-              aria-label="主题设置" title="主题设置">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path>
-          <circle cx="13.5" cy="6.5" r=".5"></circle>
-          <circle cx="17.5" cy="10.5" r=".5"></circle>
-          <circle cx="6.5" cy="12.5" r=".5"></circle>
-          <circle cx="8.5" cy="7.5" r=".5"></circle>
-        </svg>
-      </button>
-      <div class="theme-menu-panel" role="menu" aria-labelledby="theme-menu-trigger">
-        <div class="theme-menu-item" role="menuitem" tabindex="0">
-          颜色模式
-          <span class="theme-menu-caret" aria-hidden="true">▸</span>
-          <div class="theme-menu-sub" role="group" aria-label="颜色模式选项">
-            <button type="button" data-theme="light" aria-pressed="false">浅色</button>
-            <button type="button" data-theme="dark" aria-pressed="false">深色</button>
-            <button type="button" data-theme="auto" aria-pressed="false">自动</button>
-          </div>
-        </div>
-        <div class="theme-menu-item" role="menuitem" tabindex="0">
-          透明模式
-          <span class="theme-menu-caret" aria-hidden="true">▸</span>
-          <div class="theme-menu-sub" role="group" aria-label="透明模式选项">
-            <button type="button" data-style="liquid" aria-pressed="false">液态</button>
-            <button type="button" data-style="frost" aria-pressed="false">模糊</button>
-            <button type="button" data-style="solid" aria-pressed="false">纯色</button>
-          </div>
-        </div>
-      </div>
-    </div>
+         设置内容全部在 /setting/ 页，不再使用顶栏下拉菜单 -->
+    <a class="nav-settings" id="nav-settings"
+       href="{{ "/setting/" | relative_url }}"
+       aria-label="设置" title="设置"
+       {% if current == "/setting/" %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </a>
 
     <!-- 右：汉堡按钮（仅移动端显示） -->
     <button type="button" class="nav-toggle" id="nav-toggle"

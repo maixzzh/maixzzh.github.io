@@ -2,7 +2,7 @@
    ---------------------------------------------------------------
    三件事：
      1. 拉 /music.json（构建期扫 music/ 生成的清单），渲染成分组列表
-     2. 面板开合（点外部 / Esc / 跨 768px 断点关闭，同 theme-menu.js 的约定）
+     2. 面板开合（点外部 / Esc / 跨 768px 断点关闭，同 search.js 的约定）
      3. 驱动播放列表：选曲 → 顺序往下播 → 放完回到第一首
 
    播放本身交给 audio-player.js 的中央事件中枢。#nav-music-audio 带
@@ -20,7 +20,7 @@
   var header  = document.getElementById('site-header');
   var titleEl = document.getElementById('nav-music-title');
   var audio   = document.getElementById('nav-music-audio');
-  /* 任一缺失就静默退出（同 theme-menu.js 的写法） */
+  /* 任一缺失就静默退出（同 search.js 的写法） */
   if (!picker || !layer || !list || !audio) { return; }
 
   var INDEX_URL  = window.MUSIC_INDEX || '/music.json';
@@ -157,7 +157,7 @@
     span.setAttribute('title', t.title);
     btn.appendChild(span);
 
-    /* 选完就收起面板（同 theme-menu.js 的「选中即关」）。关闭放在这里而不是
+    /* 选完就收起面板（同 search.js 的「选中即关」）。关闭放在这里而不是
        keydown 里：<button> 的 Enter/空格是靠原生行为派发 click 的，
        若在 keydown 阶段就清空列表 DOM，那个 click 根本不会发生 */
     btn.addEventListener('click', function () {

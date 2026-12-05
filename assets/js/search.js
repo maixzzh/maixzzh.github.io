@@ -290,7 +290,7 @@
       setOpen(false);
     });
 
-    /* Esc 关闭并把焦点还给图标（同 theme-menu.js 的约定） */
+    /* Esc 关闭并把焦点还给图标（同 music-menu.js 的约定） */
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen()) {
         setOpen(false);

@@ -386,7 +386,7 @@
       if (e.target === modal) { setOpen(false); }
     });
 
-    /* Esc 关闭，焦点还给分享按钮（与 theme-menu.js 的约定一致） */
+    /* Esc 关闭，焦点还给分享按钮（与 search.js 的约定一致） */
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen()) { setOpen(false); }
     });

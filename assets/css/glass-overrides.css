@@ -85,14 +85,7 @@
    通过 <html data-glass="..."> 生效；liquid 为默认，无需覆盖
    ============================================================ */
 
-/* 导航右侧两个切换控件的容器：作为一个整体右对齐/换行 */
-.nav-switches {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ---------- 切换控件（导航栏右侧；自身不带 glass 类，不受风格影响） ---------- */
+/* ---------- 切换控件（设置页；自身不带 glass 类，不受风格影响） ---------- */
 .glass-switch,
 .theme-switch {
   display: inline-flex;
@@ -212,10 +205,9 @@ html[data-glass="solid"] .feed-item.glass-card:hover {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-/* ---------- 移动端（≤768px）：控件换行靠右；frost 降低模糊开销 ---------- */
+/* ---------- 移动端（≤768px）：设置入口靠右；frost 降低模糊开销 ---------- */
 @media (max-width: 768px) {
-  .nav-switches { display: none; }        /* 移动端：控件移入 /theme/ 页面，导航栏节省空间 */
-  .nav-theme-link { display: inline; margin-left: auto; }   /* 只留入口链接，靠右 */
+  .nav-theme-link { display: inline; margin-left: auto; }   /* 移动端：设置入口靠右，导航栏节省空间 */
   html[data-glass="frost"] .glass {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
@@ -246,230 +238,62 @@ html[data-glass="solid"] .post {
   backdrop-filter: none;
 }
 
-/* ---------- 导航"主题样式"入口（桌面隐藏：桌面保持控件直显） ---------- */
+/* ---------- 移动端「设置」链接（桌面隐藏：桌面用顶栏齿轮直链） ---------- */
 .nav-theme-link {
   display: none;
 }
 
-/* ---------- /theme/ 设置页：说明文字与控件布局 ---------- */
-.theme-page-desc {
-  color: var(--text-2);
-  font-size: 0.875rem;
-  margin-bottom: 20px;
-}
-
-.theme-page-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.theme-page-controls .glass-switch,
-.theme-page-controls .theme-switch {
-  align-self: flex-start;
-  padding: 4px;
-}
-
-.theme-page-controls .glass-switch button,
-.theme-page-controls .theme-switch button {
-  padding: 8px 16px;
-  font-size: 0.9375rem;
-}
-
 /* ============================================================
-   导航「主题」两级下拉菜单（macOS 风格，仅桌面端）
-   桌面端替换原 .nav-switches 分段控件；移动端保持 设置 链接入口
-   全部用 var() 令牌：深色模式与三种玻璃风格下均可读
+   顶栏设置入口（仅桌面）
+   设置内容已全部迁移到 /setting/ 页，不再有下拉菜单
    ============================================================ */
 
-/* 桌面端保险：.nav-switches 已从导航移除（改由菜单承担） */
-@media (min-width: 769px) {
-  .nav-switches { display: none; }
-}
-
-/* ---------- 触发器：菜单栏风格按钮 ---------- */
-.theme-menu {
-  position: relative;            /* 面板定位锚点 */
-}
-
-/* 触发器：与 .nav-search-toggle 同规格的 34px 圆点（逐条对齐 search.css:92-121）
-   高度核对：触发器 23px → 34px，但胶囊内容高度由 .nav-links a 的 37.5px（静止）/
-   .nav-search-toggle 的 34px（收缩）决定，34 ≤ 37.5 且 34 ≤ 34，两个状态下都不变 */
-.theme-menu-trigger {
+/* 尺寸 / 颜色 / hover / focus 与 .nav-search-toggle 保持同一规格 */
+.site-nav .nav-settings {
   display: inline-flex;
   align-items: center;
-  justify-content: center;       /* 只剩图标，改为居中；不再需要 gap */
+  justify-content: center;
   flex: none;
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 0;
   border-radius: 9999px;
-  background: transparent;
   color: var(--text-2);
-  cursor: pointer;
+  text-decoration: none;
   transition: background-color 0.2s, color 0.2s;
 }
 
-.theme-menu-trigger svg {
+.site-nav .nav-settings svg {
   width: 18px;
   height: 18px;
 }
 
-.theme-menu-trigger:hover,
-.theme-menu-trigger[aria-expanded="true"] {
+.site-nav .nav-settings:hover,
+.site-nav .nav-settings[aria-current="page"] {
   color: var(--blue);
   background: var(--hover-bg);
+  text-decoration: none;
 }
 
-.theme-menu-trigger:focus-visible {
+.site-nav .nav-settings:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
-/* ---------- 面板：实底卡片，浮于玻璃头部之上 ---------- */
-.theme-menu-panel {
-  position: absolute;
-  top: calc(100% + 6px);         /* 紧贴触发器下缘（macOS 感） */
-  right: 0;                      /* 面板右缘与触发器右缘对齐 */
-  z-index: 10;                   /* 需 > .glass::before(3) / ::after(2)，盖过扫光/色散 */
-  min-width: 12rem;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card);       /* 实底，玻璃/纯色头部下都可读 */
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s;
+/* 与左侧搜索圆点之间留出与旧主题菜单相同的呼吸位 */
+html[data-glass="liquid"] .site-header .nav-settings,
+html[data-glass="frost"]  .site-header .nav-settings {
+  margin-left: 8px;
 }
 
-.theme-menu.open .theme-menu-panel {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-
-/* ---------- 一级项：颜色模式 / 透明模式 ---------- */
-.theme-menu-item {
-  position: relative;            /* 二级子菜单定位锚点 */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  color: var(--text);
-  cursor: default;
-}
-
-.theme-menu-item:hover,
-.theme-menu-item:focus-visible {
-  background: var(--hover-bg);
-  color: var(--blue);
-}
-
-.theme-menu-caret {
-  font-size: 0.75rem;
-  line-height: 1;
-  color: var(--text-2);
-}
-
-.theme-menu-item:hover .theme-menu-caret,
-.theme-menu-item:focus-visible .theme-menu-caret {
-  color: var(--blue);
-}
-
-/* ---------- 二级子菜单：默认向右侧展开（macOS 方向） ---------- */
-.theme-menu-sub {
-  position: absolute;
-  top: 0;
-  left: 100%;                    /* 与一级项右缘零缝隙贴合，悬停不中断 */
-  min-width: 9.5rem;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card);
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.12s ease, visibility 0.12s;
-}
-
-.theme-menu-item:hover > .theme-menu-sub,
-.theme-menu-item:focus-within > .theme-menu-sub {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* 窄桌面（≤1360px）：子菜单改向左展开，避免超出视口右缘
-   （数学：面板右缘=(视口+1032)/2，子菜单 152px 需视口≥1342px 才右展） */
-@media (max-width: 1360px) {
-  .theme-menu-sub {
-    left: auto;
-    right: 100%;                 /* 与一级项左缘零缝隙贴合 */
-  }
-}
-
-/* ---------- 选项按钮：选中 = 对勾 + 主题蓝（macOS 风格） ---------- */
-.theme-menu-sub button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  font: inherit;
-  font-size: 0.875rem;
-  text-align: left;
-  color: var(--text);
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  cursor: pointer;
-  white-space: nowrap;           /* 中文可任意断行，必须禁止换行 */
-}
-
-.theme-menu-sub button:hover {
-  background: var(--hover-bg);
-}
-
-.theme-menu-sub button:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: -2px;
-}
-
-/* 对勾占位：固定宽度保持所有标签对齐 */
-.theme-menu-sub button::before {
-  content: "";
-  width: 1.25em;
-  flex: none;
-  visibility: hidden;
-}
-
-.theme-menu-sub button.active::before {
-  content: "✓";
-  visibility: visible;
-  color: var(--blue);
-}
-
-.theme-menu-sub button.active {
-  color: var(--blue);
-  font-weight: 600;
-}
-
-/* ---------- 移动端：菜单隐藏（原 设置 链接 + /theme/ 页入口不变） ---------- */
+/* 移动端：入口在汉堡面板的「设置」链接里，顶栏不重复显示 */
 @media (max-width: 768px) {
-  .theme-menu { display: none; }
+  .site-nav .nav-settings { display: none; }
 }
 
 /* ---------- 无障碍：尊重系统「减少动态效果」 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .theme-menu-panel,
-  .theme-menu-sub {
-    transition: none;
-  }
+  .site-nav .nav-settings { transition: none; }
 }
 
 /* ============================================================
@@ -601,12 +425,6 @@ html[data-glass="frost"]  .site-header.is-shrunk .brand-text {
   visibility: hidden;
 }
 
-/* 「设置」链接的显隐规则必须带上 .site-header 提高特异性（0,3,1）：
-   下方 `.nav-links a` 的规则同为 (0,2,1) 且更靠后，否则会把设置链接
-   变成 inline-block 而显示出来。桌面隐藏（移动端在汉堡面板内显示） */
-html[data-glass="liquid"] .theme-menu,
-html[data-glass="frost"]  .theme-menu { margin-left: 8px; }
-
 /* 品牌去掉 main.css 的 active 下划线（胶囊里太局促）：
    头像 + 蓝色文字已足够表示「当前在首页」。桌面/移动端都生效 */
 html[data-glass="liquid"] .site-header .brand.active,
@@ -722,7 +540,7 @@ html[data-glass="frost"]  body { padding-top: 88px; }
   html[data-glass="frost"]  .brand { margin-right: 0; }
 
   /* —— 链接组 → 下拉面板 ——
-     用实底 var(--card)，与既有 .theme-menu-panel 的做法一致：
+     用实底 var(--card)，与搜索/音乐面板的做法一致：
      玻璃外壳内部再套 backdrop-filter 会以「已过滤的父层」为背景，观感差且开销高；
      且父级的 backdrop-filter 会成为 fixed 后代的包含块，故面板只能用 absolute
      （不能 fixed 到视口） */

@@ -1,6 +1,6 @@
 /* 视觉风格切换：液态玻璃 / 高斯模糊高透明 / 纯色
    写入 <html data-glass> 并持久化到 localStorage；
-   全文档委托：任意 button[data-style]（导航菜单 / /theme/ 页控件）点击即生效，
+   全文档委托：任意 button[data-style]（/setting/ 页控件）点击即生效，
    并同步文档中全部同类按钮的 .active / aria-pressed；
    无依赖、defer 加载；head 内联脚本已预置 data-glass 防 FOUC */
 (function () {
@@ -21,6 +21,8 @@
       else    { buttons[i].classList.remove('active'); }
       buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    /* 通知其他模块风格已切换（glass-opacity.js 据此重算上限与 99% 选项） */
+    document.dispatchEvent(new CustomEvent('glass-style-change', { detail: name }));
   }
 
   /* 事件委托：document 级，点击任意风格按钮即切换 */

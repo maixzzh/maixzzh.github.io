@@ -83,7 +83,7 @@
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
-/* 与相邻控件的间距，规则同既有 .theme-menu{ margin-left: 8px } */
+/* 与相邻控件的间距，规则同设置入口 .nav-settings{ margin-left: 8px } */
 html[data-glass="liquid"] .site-header .nav-search,
 html[data-glass="frost"]  .site-header .nav-search {
   margin-left: 8px;
@@ -182,16 +182,18 @@ html[data-glass="frost"]  .site-header .nav-search {
   outline-offset: 1px;
 }
 
-/* ---------- 让位：搜索展开时链接组 / 主题菜单 折叠（仅桌面 + 胶囊风格） ----------
+/* ---------- 让位：搜索展开时链接组 / 设置入口 折叠（仅桌面 + 胶囊风格） ----------
    复用 .is-shrunk 那套 max-width + opacity + visibility 折叠语法，
    但用独立的 .is-searching 类：.is-shrunk 是 nav-shrink.js 的滚动状态
    （还会改 top 与头像尺寸），共用会让两个状态机互相覆盖。
    solid 模式顶栏是通栏白条、没有胶囊折叠机制，故不参与 */
 @media (min-width: 769px) {
-  /* .nav-links 里没有绝对定位后代，可以常驻 overflow: hidden——
-     折叠时必须靠它把溢出的链接裁掉 */
+  /* 链接组与设置入口都没有绝对定位后代，可以常驻 overflow: hidden——
+     折叠时必须靠它把溢出的内容裁掉 */
   html[data-glass="liquid"] .site-header .nav-links,
-  html[data-glass="frost"]  .site-header .nav-links {
+  html[data-glass="frost"]  .site-header .nav-links,
+  html[data-glass="liquid"] .site-header .nav-settings,
+  html[data-glass="frost"]  .site-header .nav-settings {
     max-width: 30rem;         /* 折叠起点，高于自然宽度故平时无效果 */
     overflow: hidden;
     opacity: 1;
@@ -202,24 +204,10 @@ html[data-glass="frost"]  .site-header .nav-search {
                 visibility 0s 0s;
   }
 
-  /* .theme-menu 内含绝对定位的两级下拉面板，而它就是面板的包含块，
-     所以这里【绝不能】写 overflow: hidden —— 那会把下拉面板整个裁掉。
-     只在搜索展开时才加，那时菜单本来就被 visibility: hidden 藏起来了 */
-  html[data-glass="liquid"] .site-header .theme-menu,
-  html[data-glass="frost"]  .site-header .theme-menu {
-    max-width: 30rem;
-    opacity: 1;
-    visibility: visible;
-    transition: max-width var(--nav-dur, .5s) var(--nav-ease, ease),
-                margin var(--nav-dur, .5s) var(--nav-ease, ease),
-                opacity var(--nav-dur-fast, .35s) var(--nav-ease, ease),
-                visibility 0s 0s;
-  }
-
   html[data-glass="liquid"] .site-header.is-searching .nav-links,
   html[data-glass="frost"]  .site-header.is-searching .nav-links,
-  html[data-glass="liquid"] .site-header.is-searching .theme-menu,
-  html[data-glass="frost"]  .site-header.is-searching .theme-menu {
+  html[data-glass="liquid"] .site-header.is-searching .nav-settings,
+  html[data-glass="frost"]  .site-header.is-searching .nav-settings {
     max-width: 0;
     margin-left: 0;
     margin-right: 0;
@@ -230,16 +218,6 @@ html[data-glass="frost"]  .site-header .nav-search {
                 margin var(--nav-dur, .5s) var(--nav-ease, ease),
                 opacity var(--nav-dur-fast, .35s) var(--nav-ease, ease),
                 visibility 0s var(--nav-dur, .5s);
-  }
-
-  /* 主题菜单若正开着，其面板的 visibility 是自身规则给的，
-     不会被父级的 hidden 继承覆盖，必须一并压掉 */
-  html[data-glass="liquid"] .site-header.is-searching .theme-menu-panel,
-  html[data-glass="frost"]  .site-header.is-searching .theme-menu-panel,
-  html[data-glass="liquid"] .site-header.is-searching .theme-menu-sub,
-  html[data-glass="frost"]  .site-header.is-searching .theme-menu-sub {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 
@@ -415,7 +393,7 @@ html[data-glass="frost"]  .site-header.is-searching .brand-text {
   .nav-search-layer,
   .nav-search-item,
   .site-header .nav-links,
-  .site-header .theme-menu,
+  .site-header .nav-settings,
   .site-header .brand-text,
   .site-header .nav-toggle {
     transition: none !important;

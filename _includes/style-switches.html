@@ -1,10 +1,36 @@
-<div class="glass-switch" role="group" aria-label="视觉风格">
-  <button type="button" data-style="liquid" class="active" aria-pressed="true">液态</button>
-  <button type="button" data-style="frost" aria-pressed="false">模糊</button>
-  <button type="button" data-style="solid" aria-pressed="false">纯色</button>
+{% comment %}
+  设置页控件：颜色模式 / 透明模式 / 不透明度。
+  文件名沿用 style-switches.html，只在 /setting/ 页使用。
+  颜色与风格按钮由 glass-theme.js / glass-style.js 做全文档委托；
+  不透明度下拉由 glass-opacity.js 读写 localStorage('glass-opacity')。
+{% endcomment %}
+<div class="settings-item">
+  <span class="settings-item-title" id="settings-theme-title">颜色模式</span>
+  <div class="theme-switch" role="group" aria-labelledby="settings-theme-title">
+    <button type="button" data-theme="light" aria-pressed="false">浅色</button>
+    <button type="button" data-theme="dark" aria-pressed="false">深色</button>
+    <button type="button" data-theme="auto" class="active" aria-pressed="true">自动</button>
+  </div>
 </div>
-<div class="theme-switch" role="group" aria-label="颜色主题">
-  <button type="button" data-theme="light" aria-pressed="false">浅色</button>
-  <button type="button" data-theme="dark" aria-pressed="false">深色</button>
-  <button type="button" data-theme="auto" class="active" aria-pressed="true">自动</button>
+<div class="settings-item">
+  <span class="settings-item-title" id="settings-glass-title">透明模式</span>
+  <div class="glass-switch" role="group" aria-labelledby="settings-glass-title">
+    <button type="button" data-style="liquid" class="active" aria-pressed="true">液态</button>
+    <button type="button" data-style="frost" aria-pressed="false">模糊</button>
+    <button type="button" data-style="solid" aria-pressed="false">纯色</button>
+  </div>
+</div>
+<div class="settings-item">
+  <label class="settings-item-title" for="glass-opacity">不透明度</label>
+  <select class="settings-select" id="glass-opacity" name="glass-opacity"
+          aria-describedby="glass-opacity-note">
+    <option value="40">40%</option>
+    <option value="50">50%</option>
+    <option value="60">60%</option>
+    <option value="70">70%</option>
+    <option value="80">80%</option>
+    <option value="90">90%</option>
+    <option value="99">99%</option>
+  </select>
+  <p class="settings-note" id="glass-opacity-note" role="status">Liquid Glass 最高 90%，高斯模糊最高 99%；纯色模式不使用此设置。</p>
 </div>

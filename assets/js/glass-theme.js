@@ -1,6 +1,6 @@
 /* 颜色主题切换：浅色 / 深色 / 自动（自动 = 跟随系统 prefers-color-scheme）
    写入 <html data-theme> 并持久化到 localStorage('glass-theme')；
-   全文档委托：任意 button[data-theme]（导航菜单 / /theme/ 页控件）点击即生效，
+   全文档委托：任意 button[data-theme]（/setting/ 页控件）点击即生效，
    并同步文档中全部同类按钮的 .active / aria-pressed；
    'auto' 模式监听系统偏好变化实时跟随；
    无依赖、defer 加载；head 内联脚本已预置 data-theme 防 FOUC */

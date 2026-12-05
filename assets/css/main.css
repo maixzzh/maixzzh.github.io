@@ -33,16 +33,19 @@
   --mark-bg: #ffde67;          /* 高亮底色 */
   --mark-text: #080a10;        /* 高亮文字 */
 
-  /* 玻璃令牌（glass-overrides.css 引用；浅色值 = 其当前字面量） */
-  --glass-tint-start: rgba(255, 255, 255, 0.30);
-  --glass-tint-end: rgba(255, 255, 255, 0.30);
+  /* 玻璃令牌（glass-overrides.css 引用）
+     --glass-alpha 是唯一不透明度真源，由 JS 写入 <html data-glass-opacity>
+     后按档位覆盖；无 JS 时回退到 40% */
+  --glass-alpha: 0.40;
+  --glass-tint-start: rgba(255, 255, 255, var(--glass-alpha));
+  --glass-tint-end: rgba(255, 255, 255, calc(var(--glass-alpha) * .85));
   --glass-card-bg: linear-gradient(160deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.30) 100%);
+    rgba(255, 255, 255, var(--glass-alpha)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-alpha) * .85)) 100%);
   --glass-fallback-bg: rgba(255, 255, 255, 0.92);
-  --frost-nav-bg: rgba(255, 255, 255, 0.78);
-  --frost-card-bg: rgba(255, 255, 255, 0.78);
-  --post-frost-bg: rgba(255, 255, 255, 0.78);
+  --frost-nav-bg: rgba(255, 255, 255, var(--glass-alpha));
+  --frost-card-bg: rgba(255, 255, 255, var(--glass-alpha));
+  --post-frost-bg: rgba(255, 255, 255, 0.78);   /* 正文阅读区固定，不随档位变 */
   --control-bg: rgba(255, 255, 255, 0.65);
 }
 
@@ -91,17 +94,40 @@ html[data-theme="dark"] {
   --mark-text: #f2e7b8;
 
   /* 玻璃 */
-  --glass-tint-start: rgba(18, 22, 35, 0.48);   /* 库自带深海军蓝，直接用作深色值 */
-  --glass-tint-end: rgba(12, 16, 28, 0.42);
+  --glass-tint-start: rgba(18, 22, 35, var(--glass-alpha));   /* 库自带深海军蓝 */
+  --glass-tint-end: rgba(12, 16, 28, calc(var(--glass-alpha) * .875));
   --glass-card-bg: linear-gradient(160deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.06) 100%);
+    rgba(24, 29, 36, var(--glass-alpha)) 0%,
+    rgba(24, 29, 36, calc(var(--glass-alpha) * .85)) 100%);
   --glass-fallback-bg: rgba(28, 34, 44, 0.92);
-  --frost-nav-bg: rgba(28, 34, 44, 0.88);
-  --frost-card-bg: rgba(28, 34, 44, 0.85);
+  --frost-nav-bg: rgba(28, 34, 44, var(--glass-alpha));
+  --frost-card-bg: rgba(28, 34, 44, var(--glass-alpha));
   --post-frost-bg: rgba(28, 34, 44, 0.85);
   --control-bg: rgba(255, 255, 255, 0.08);
 }
+
+/* ============================================================
+   玻璃不透明度档位：JS 只写 <html data-glass-opacity="40|…|99">，
+   这里映射为统一的 --glass-alpha。
+   liquid 上限 90、frost 上限 99；99 在 liquid 下由 JS 和下方防御
+   规则双重钳制。纯色模式不参与，浮层恢复到固定实底值。
+   ============================================================ */
+html[data-glass-opacity="40"] { --glass-alpha: 0.40; }
+html[data-glass-opacity="50"] { --glass-alpha: 0.50; }
+html[data-glass-opacity="60"] { --glass-alpha: 0.60; }
+html[data-glass-opacity="70"] { --glass-alpha: 0.70; }
+html[data-glass-opacity="80"] { --glass-alpha: 0.80; }
+html[data-glass-opacity="90"] { --glass-alpha: 0.90; }
+html[data-glass-opacity="99"] { --glass-alpha: 0.99; }
+
+/* 防御：万一 JS 未钳制，Liquid Glass 也不得超过 90% */
+html[data-glass="liquid"][data-glass-opacity="99"] { --glass-alpha: 0.90; }
+
+/* 纯色模式不适用设置。搜索/音乐/分享浮层仍使用 frost 令牌，
+   这里把 alpha 固定回原来的实底值，避免在纯色下仍被历史档位影响。
+   必须排在档位规则之后，才能压过已保存的 data-glass-opacity */
+html[data-glass="solid"] { --glass-alpha: 0.78; }
+html[data-theme="dark"][data-glass="solid"] { --glass-alpha: 0.85; }
 
 html {
   font-size: 16px;
