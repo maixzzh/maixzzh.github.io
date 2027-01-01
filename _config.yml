@@ -8,6 +8,13 @@ baseurl: ""                         # 用户站点必须为空字符串
 encoding: utf-8
 theme: minima
 markdown: kramdown
+kramdown:
+  # 解析块级 HTML 元素（<details>、<div> 等）内部的 Markdown —— 否则
+  # <details> 里的标题/加粗/列表/围栏代码块会按原文输出。
+  # 本地 kramdown 2.5.2 与 GitHub Pages 的 kramdown 1.17.0 都支持此开关；
+  # script/style（及 2.x 的 pre/code 等）内容两版都保证永不解析。
+  # 需要原文输出时：本地可写 markdown="0"，GH Pages（无该属性）请用围栏代码块。
+  parse_block_html: true
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

@@ -713,7 +713,6 @@ tag: [BUGs,Geek]
                 ELF object binary architecture: AMD x86-64
 ```
 
-</code>
 </details>
 
 由报错可以知道VS Code进程因收到SIGABRT（信号6）而被强制中止，根本原因是它在启动或运行过程中，通过D-Bus进行的一次同步通信调用卡住了，最终触发了中止。
