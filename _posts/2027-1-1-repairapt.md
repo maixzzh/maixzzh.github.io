@@ -1,6 +1,6 @@
 ---
 title: "「星火应用商店」导致的dpkg --configure -a报错的原因 & 解决"
-d: "Ubuntu 24.04及更高版本通过AppArmor默认限制了非特权用户命名空间，而spark-wine8-bcm依赖的 bubblewrap(bwrap) 需要此权限才能工作"
+d: "Ubuntu 24.04及更高版本通过AppArmor默认限制了非特权用户命名空间导致的"
 tag: [BUGs,Geek]
 ---
 
