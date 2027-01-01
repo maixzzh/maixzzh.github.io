@@ -201,14 +201,23 @@ check('7b. 空元素 <iframe> 原样输出',
 # ---------------------------------------------------------------
 puts '== 真实内容回归 =='
 
-# 8. repairvscode 文章：围栏应渲染为代码块，字面围栏记号与游离 </code> 不应残留
+# 8. repairvscode 文章：details 内为纯原始 HTML（<pre> 直出、无 Markdown 围栏），
+#    不依赖 kramdown 对 details 的解析行为 —— 两个 kramdown 版本、开关开或关
+#    都逐字节一致（原始 HTML 块内无空行，不会被断块）
 post_path = ROOT.join('_posts/2027-1-1-repairvscode.md')
 post_src = File.read(post_path)
 post_body = strip_front_matter(post_src)
+details_region = post_src[/<details>.*?<\/details>/m] || ''
+check('8a. details 区域为纯原始 HTML：<pre> 直出、无围栏、无空行',
+      details_region.include?('<pre class="highlight"><code>') &&
+      details_region.include?('</code></pre>') &&
+      !details_region.include?('```') &&
+      !details_region.match?(/^\s*$\n/),
+      details_region[0, 300])
 out8 = render(post_body)
-check('8a. 源文件中无残留手写 </code>', !post_src.include?('</code>'))
-check('8b. 文章 <details> 渲染为代码块',
+check('8b. 文章 <details> 渲染为代码块且 summary 原样保留',
       out8.include?('<details>') && out8.include?('</details>') &&
+      out8.include?('<summary>查看详细报错</summary>') &&
       out8 =~ /<pre[^>]*><code/ &&
       out8.include?('查看详细报错') &&
       !out8.include?('```bash'),

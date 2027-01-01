@@ -7,9 +7,8 @@ tag: [BUGs,Geek]
 在KDE桌面使用的时候，发现vscode存在卡死的问题。
 
 <details>
-  <summary>查看详细报错</summary>
-
-  ```bash
+<summary>查看详细报错</summary>
+<pre class="highlight"><code>
            PID: 44592 (code)
            UID: 1000 (maxz)
            GID: 1000 (maxz)
@@ -28,7 +27,6 @@ tag: [BUGs,Geek]
        Storage: /var/lib/systemd/coredump/core.code.1000.56e78f7a23ec473b9a6c40f66492a2cd.44592.1798735022000000.zst (present)
   Size on Disk: 29.9M
        Message: Process 44592 (code) of user 1000 dumped core.
-                
                 Module linux-vdso.so.1 from deb linux-7.0.0-38.38.amd64
                 Module os_proxy_resolver.node without build-id.
                 Module libnssckbi.so from deb nss-2:3.120-1ubuntu2.1.amd64
@@ -206,7 +204,6 @@ tag: [BUGs,Geek]
                 #61 0x00005f4daca6d709 n/a (code + 0x5a8e709)
                 #62 0x00005f4daca370c9 n/a (code + 0x5a580c9)
                 #63 0x00005f4daca37715 n/a (code + 0x5a58715)
-                
                 Stack trace of thread 44595:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -215,7 +212,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44633:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -224,7 +220,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44605:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -237,7 +232,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44601:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -248,7 +242,6 @@ tag: [BUGs,Geek]
                 #6  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #7  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #8  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44638:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -264,7 +257,6 @@ tag: [BUGs,Geek]
                 #11 0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #12 0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #13 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44604:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -277,7 +269,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44602:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -290,7 +281,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44607:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -306,7 +296,6 @@ tag: [BUGs,Geek]
                 #11 0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #12 0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #13 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44651:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -319,7 +308,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44610:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -328,7 +316,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4dabd58b8b n/a (code + 0x4d79b8b)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44652:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -341,7 +328,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44611:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -350,7 +336,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4dabd58b8b n/a (code + 0x4d79b8b)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44608:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -360,7 +345,6 @@ tag: [BUGs,Geek]
                 #5  0x00005f4dac31c3b0 n/a (code + 0x533d3b0)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44871:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f19894 n/a (os_proxy_resolver.node + 0x319894)
@@ -370,7 +354,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44626:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -381,7 +364,6 @@ tag: [BUGs,Geek]
                 #6  0x000076d43e13f479 n/a (libglib-2.0.so.0 + 0x97479)
                 #7  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #8  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44619:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -390,7 +372,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4daa2ed225 n/a (code + 0x330e225)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44613:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -400,7 +381,6 @@ tag: [BUGs,Geek]
                 #5  0x00005f4daa2ed035 n/a (code + 0x330e035)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44603:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -413,7 +393,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44621:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -422,7 +401,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4daa2ed225 n/a (code + 0x330e225)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44631:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -435,7 +413,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44624:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d43e1360ab g_cond_wait (libglib-2.0.so.0 + 0x8e0ab)
@@ -445,7 +422,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d43e13f479 n/a (libglib-2.0.so.0 + 0x97479)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44620:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -454,7 +430,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4daa2ed225 n/a (code + 0x330e225)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44609:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -463,7 +438,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4dabd58b8b n/a (code + 0x4d79b8b)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44637:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -473,7 +447,6 @@ tag: [BUGs,Geek]
                 #5  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44695:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -482,7 +455,6 @@ tag: [BUGs,Geek]
                 #4  0x000076d42ecd03f8 _ZN15vscode_keyboardL17ListenToX11ThreadEPv (keymapping.node + 0x113f8)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44629:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -493,7 +465,6 @@ tag: [BUGs,Geek]
                 #6  0x000076d43e13f479 n/a (libglib-2.0.so.0 + 0x97479)
                 #7  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #8  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44628:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -504,7 +475,6 @@ tag: [BUGs,Geek]
                 #6  0x000076d43e13f479 n/a (libglib-2.0.so.0 + 0x97479)
                 #7  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #8  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44694:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -513,7 +483,6 @@ tag: [BUGs,Geek]
                 #4  0x000076d42ecd03a9 _ZN15vscode_keyboardL21ListenToWaylandThreadEPv (keymapping.node + 0x113a9)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44864:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f19894 n/a (os_proxy_resolver.node + 0x319894)
@@ -523,7 +492,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44635:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -536,7 +504,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44618:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -545,7 +512,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4daa2ed225 n/a (code + 0x330e225)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44865:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f19894 n/a (os_proxy_resolver.node + 0x319894)
@@ -555,7 +521,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44634:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -568,7 +533,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44867:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f17f26 n/a (os_proxy_resolver.node + 0x317f26)
@@ -579,7 +543,6 @@ tag: [BUGs,Geek]
                 #6  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #7  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #8  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44625:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d43e1360ab g_cond_wait (libglib-2.0.so.0 + 0x8e0ab)
@@ -588,7 +551,6 @@ tag: [BUGs,Geek]
                 #4  0x000076d43e13f479 n/a (libglib-2.0.so.0 + 0x97479)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44675:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -601,7 +563,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44872:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -611,7 +572,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44632:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -624,7 +584,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44868:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f19894 n/a (os_proxy_resolver.node + 0x319894)
@@ -634,7 +593,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44606:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -648,7 +606,6 @@ tag: [BUGs,Geek]
                 #9  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #10 0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #11 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44630:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa039c __internal_syscall_cancel (libc.so.6 + 0xa039c)
@@ -657,7 +614,6 @@ tag: [BUGs,Geek]
                 #4  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #5  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #6  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44636:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -670,7 +626,6 @@ tag: [BUGs,Geek]
                 #8  0x00005f4dababdd5f n/a (code + 0x4aded5f)
                 #9  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #10 0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44639:
                 #0  0x000076d43caac802 __syscall_cancel_arch (libc.so.6 + 0xac802)
                 #1  0x000076d43caa030c __internal_syscall_cancel (libc.so.6 + 0xa030c)
@@ -680,7 +635,6 @@ tag: [BUGs,Geek]
                 #5  0x00005f4daa9ab988 n/a (code + 0x39cc988)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44866:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f19894 n/a (os_proxy_resolver.node + 0x319894)
@@ -690,7 +644,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44869:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f19894 n/a (os_proxy_resolver.node + 0x319894)
@@ -700,7 +653,6 @@ tag: [BUGs,Geek]
                 #5  0x000076d390f1204b n/a (os_proxy_resolver.node + 0x31204b)
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
-                
                 Stack trace of thread 44870:
                 #0  0x000076d43cb34acd syscall (libc.so.6 + 0x134acd)
                 #1  0x000076d390f19894 n/a (os_proxy_resolver.node + 0x319894)
@@ -711,8 +663,7 @@ tag: [BUGs,Geek]
                 #6  0x000076d43caa3dfa start_thread (libc.so.6 + 0xa3dfa)
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
                 ELF object binary architecture: AMD x86-64
-```
-
+</code></pre>
 </details>
 
 由报错可以知道VS Code进程因收到SIGABRT（信号6）而被强制中止，根本原因是它在启动或运行过程中，通过D-Bus进行的一次同步通信调用卡住了，最终触发了中止。
