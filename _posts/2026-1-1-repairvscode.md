@@ -1,6 +1,6 @@
 ---
 title: "解决VSCode在KDE下卡死的问题"
-d: " "
+d: “调用KDE服务的时候卡住了"
 tag: [BUGs,Geek]
 ---
 
