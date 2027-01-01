@@ -7,7 +7,9 @@ tag: [BUGs,Geek]
 在KDE桌面使用的时候，发现vscode存在卡死的问题。
 
 <details>
+
 <summary>查看详细报错</summary>
+
 <pre class="highlight"><code>
            PID: 44592 (code)
            UID: 1000 (maxz)
@@ -664,6 +666,7 @@ tag: [BUGs,Geek]
                 #7  0x000076d43cb375cc __clone3 (libc.so.6 + 0x1375cc)
                 ELF object binary architecture: AMD x86-64
 </code></pre>
+
 </details>
 
 由报错可以知道VS Code进程因收到SIGABRT（信号6）而被强制中止，根本原因是它在启动或运行过程中，通过D-Bus进行的一次同步通信调用卡住了，最终触发了中止。

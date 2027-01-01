@@ -342,7 +342,6 @@ html[data-glass="frost"]  .site-header.glass {
   --nav-ease: cubic-bezier(0.25, 1, 0.5, 1);
   --nav-dur: 0.5s;
   --nav-dur-fast: 0.35s;
-
   position: fixed;                 /* 脱离文档流，悬浮于插画背景之上 */
   top: var(--nav-pill-top);
   left: 50%;

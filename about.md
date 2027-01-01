@@ -1,6 +1,6 @@
 ---
 layout: "page"
-title: "About Me"
+title: "关于我"
 ---
 
 我是张麦轩，一个岛城的苦逼初中生，这是的博客。  
@@ -9,9 +9,9 @@ title: "About Me"
 
 ## 个人履历
 
-* CSP-J 2024、2025初赛二等奖
-* 2025年 iCode三等奖
-* 曾任电教委员，后被撤职
+* CSP-J 2024、2025二等奖
+* **2025年**：iCode三等奖
+* 曾任电教委员（2024年8月25日-2025年8月31日），后被撤职
 
 ## 个人兴趣
 
@@ -22,3 +22,4 @@ title: "About Me"
 
 * [知乎](https://www.zhihu.com/people/zhibp1rsb)
 * [B站](https://space.bilibili.com/1512804294)
+* [微博](https://weibo.com/u/8232044325)
