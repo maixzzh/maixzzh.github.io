@@ -1,22 +1,22 @@
 /* 玻璃不透明度：写 <html data-glass-opacity>，CSS 再映射为 --glass-alpha
    ---------------------------------------------------------------
-   允许值 20/30/40/50/60/70/80/90/99（%），持久化为 localStorage('glass-opacity')。
-   仅 liquid / frost 生效；liquid 上限 90，frost 上限 99；solid 控件禁用。
+   允许值 5/20/30/40/50/60/70/80/90/99（%），持久化为 localStorage('glass-opacity')。
+   仅 liquid / frost 生效；liquid 范围 5–90，frost 范围 70–99；solid 控件禁用。
    与 glass-style.js 通过 'glass-style-change' 事件联动：切换风格后重新
-   计算上限、99% 选项禁用态与下拉值。
+   计算上下限、档位禁用态与下拉值（低于下限 / 高于上限都钳回并写回存储）。
    无依赖、defer 加载；head 内联脚本已预置 data-glass-opacity 防闪动 */
 (function () {
   'use strict';
 
-  var VALUES = [20, 30, 40, 50, 60, 70, 80, 90, 99];   /* 合法档位，与 head.html 内联脚本一致 */
+  var VALUES = [5, 20, 30, 40, 50, 60, 70, 80, 90, 99];   /* 合法档位，与 head.html 内联脚本一致 */
   var DEFAULTS = { liquid: 40, frost: 80, solid: 40 };
+  var MINS = { liquid: 5, frost: 70, solid: 0 };
   var CAPS = { liquid: 90, frost: 99, solid: 99 };
   var KEY = 'glass-opacity';
 
   var root = document.documentElement;
   var select = document.getElementById('glass-opacity');
   var note = document.getElementById('glass-opacity-note');
-  var option99 = select ? select.querySelector('option[value="99"]') : null;
   var preference = readPreference();   /* 用户显式选择；null = 使用当前风格默认值 */
 
   function normalize(value) {
@@ -46,18 +46,18 @@
       return '纯色模式不使用玻璃不透明度，切换到液态或模糊模式后生效。';
     }
     if (style === 'liquid') {
-      return 'Liquid Glass 可选 20%–90%（99% 不可用）；高斯模糊最高 99%。';
+      return 'Liquid Glass 可选 5%–90%（99% 不可用）；高斯模糊最低 70%。';
     }
-    return '高斯模糊可选 20%–99%；Liquid Glass 最高 90%。';
+    return '高斯模糊可选 70%–99%；Liquid Glass 最低 5%。';
   }
 
   function apply() {
     var style = currentStyle();
     var value = preference == null ? DEFAULTS[style] : preference;
 
-    /* 切换风格后可能超过新上限：钳制并写回，保证存储值与下拉一致 */
-    if (value > CAPS[style]) {
-      value = CAPS[style];
+    /* 切换风格后可能超出新区间：双向钳制并写回，保证存储值与下拉一致 */
+    if (value < MINS[style] || value > CAPS[style]) {
+      value = Math.min(Math.max(value, MINS[style]), CAPS[style]);
       if (preference != null) {
         preference = value;
         savePreference(value);
@@ -69,7 +69,12 @@
     if (!select) { return; }   /* 其余页面只需要 data 属性 */
 
     select.disabled = style === 'solid';
-    if (option99) { option99.disabled = style === 'liquid'; }
+    /* 选项级禁用：落在 [MINS, CAPS] 之外的档位不可选（liquid 禁 99，
+       frost 禁 5–60；solid 时整条 select 已禁用，选项态无影响） */
+    for (var i = 0; i < select.options.length; i++) {
+      var v = normalize(select.options[i].value);
+      select.options[i].disabled = (v == null || v < MINS[style] || v > CAPS[style]);
+    }
     select.value = String(value);
     if (note) { note.textContent = noteFor(style); }
   }

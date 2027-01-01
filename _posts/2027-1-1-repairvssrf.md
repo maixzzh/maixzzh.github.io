@@ -1,5 +1,5 @@
 ---
-title: "Wayland问题：vscode无法使用Fctix输入框架的解决方案"
+title: "vscode无法使用Fctix输入框架的解决方案"
 d: "刚来KDE，发现输入法没法在vscode里使用，遂寻找解决办法"
 tag: [BUGs,Geek]
 ---

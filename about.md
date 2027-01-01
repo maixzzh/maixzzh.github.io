@@ -15,7 +15,7 @@ title: "About Me"
 
 ## 个人兴趣
 
-* 折腾Linux（正在用Manjaro）
+* 折腾Linux（2024年末-2025年年初：Ubuntu 24.04，2025年劳动节换成了Ubuntu 22.04，后面尝试过Linux Mint、Fedora和Manjaro，最终又回到了Ubuntu 26.04）
 * 编程（了解前端、C++，略了解Python）
 
 ## 联系我

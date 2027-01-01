@@ -95,3 +95,148 @@ html[data-theme="dark"] .settings-select {
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+
+/* ============================================================
+   背景上传 / 音乐上传（/setting/）
+   ============================================================ */
+
+/* 背景预览：背景图层直接吃 --body-bg-image（含 head 内联注入的
+   自定义值），默认与自定义背景都能如实显示，无需判断深浅色 */
+.bg-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.bg-upload-preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 120px;   /* 老内核不支持 aspect-ratio 时兜底 */
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  background-image: var(--body-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bg-upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 上传/恢复按钮：与 .settings-select 同族的描边按钮（label 与 button 共用） */
+.settings-upload-btn {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--control-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.settings-upload-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+}
+
+.settings-upload-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.settings-upload-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.music-upload {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.music-upload-progress {
+  width: 160px;
+  height: 6px;
+  accent-color: var(--blue);
+}
+
+.music-upload-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+.music-upload-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.music-upload-list li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.music-upload-item-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.music-upload-item-size {
+  flex-shrink: 0;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.music-upload-list button {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--blue);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.music-upload-list button:hover {
+  border-color: var(--blue);
+  background: var(--hover-bg);
+}
+
+.music-upload-list button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.music-upload-list .music-upload-delete {
+  color: #e5484d;
+}
+
+.music-upload-list .music-upload-delete:hover {
+  border-color: #e5484d;
+}

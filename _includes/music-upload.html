@@ -1,0 +1,21 @@
+{% comment %}
+  设置页控件：上传背景音乐。
+  music-upload.js 读文件 → IndexedDB（blog-media/tracks，见
+  user-tracks-store.js）→ 派发 user-tracks-change；music-menu.js 收到后
+  重混曲目面板，「本地上传」分组排在最后，点歌后经 audio-player.js
+  事件中枢点亮顶栏灵动岛。
+{% endcomment %}
+<div class="settings-item">
+  <span class="settings-item-title" id="settings-music-title">上传音乐</span>
+  <div class="music-upload">
+    <label class="settings-upload-btn" for="custom-music-input">选择音频文件…</label>
+    <input type="file" id="custom-music-input"
+           accept=".mp3,.m4a,.m4b,.aac,.ogg,.oga,.opus,.wav,.flac,.weba" hidden>
+    <progress class="music-upload-progress" id="custom-music-progress"
+              max="100" value="0" hidden></progress>
+  </div>
+  <ul class="music-upload-list" id="custom-music-list"></ul>
+  <p class="settings-note" id="custom-music-note" role="status">
+    上传的音乐保存在本机浏览器（IndexedDB），会出现在顶栏「背景音乐」面板的「本地上传」分组；仅当前设备可见，清除站点数据后失效。单曲上限 30MB。
+  </p>
+</div>

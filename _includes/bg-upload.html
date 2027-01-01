@@ -1,0 +1,22 @@
+{% comment %}
+  设置页控件：自定义背景图片上传。
+  上传 → bg-upload.js 压缩（最长边 1920、JPEG）→ localStorage('custom-bg')
+  → 写 <html> 内联 --body-bg-image；head.html 内联脚本刷新时提前注入防闪。
+  预览用背景图层而非 <img>：background-image 直接吃生效中的变量，
+  默认背景与自定义背景都能如实显示，不必区分深浅色两套默认图。
+{% endcomment %}
+<div class="settings-item">
+  <span class="settings-item-title" id="settings-bg-title">背景图片</span>
+  <div class="bg-upload">
+    <div class="bg-upload-preview" id="custom-bg-preview"
+         role="img" aria-label="当前页面背景预览"></div>
+    <div class="bg-upload-actions">
+      <label class="settings-upload-btn" for="custom-bg-input">选择图片…</label>
+      <input type="file" id="custom-bg-input" accept="image/*" hidden>
+      <button type="button" class="settings-upload-btn" id="custom-bg-reset">恢复默认背景</button>
+    </div>
+  </div>
+  <p class="settings-note" id="custom-bg-note" role="status">
+    图片会自动压缩到最长边 1920px 后保存在本机浏览器，仅当前设备可见；动态图只取第一帧，透明图转为白底。换浏览器或清除站点数据后失效。
+  </p>
+</div>

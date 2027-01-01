@@ -32,10 +32,11 @@
     } catch (e) { /* localStorage 不可用（隐私模式等）时保持默认 */ }
     document.documentElement.dataset.glass = s;
 
-    /* 玻璃不透明度：与 assets/js/glass-opacity.js 的白名单/默认值/上限保持一致。
+    /* 玻璃不透明度：与 assets/js/glass-opacity.js 的白名单/默认值/上下限保持一致。
        首帧前写入 data-glass-opacity，避免刷新时先看到默认档位 */
-    var opacityValues = [20, 30, 40, 50, 60, 70, 80, 90, 99];
+    var opacityValues = [5, 20, 30, 40, 50, 60, 70, 80, 90, 99];
     var opacityDefaults = { liquid: 40, frost: 80, solid: 40 };
+    var opacityMins = { liquid: 5, frost: 70, solid: 0 };
     var opacityCaps = { liquid: 90, frost: 99, solid: 99 };
     var opacity = opacityDefaults[s];
     try {
@@ -44,6 +45,7 @@
         opacity = storedOpacity;
       }
     } catch (e) { /* 同上 */ }
+    if (opacity < opacityMins[s]) { opacity = opacityMins[s]; }
     if (opacity > opacityCaps[s]) { opacity = opacityCaps[s]; }
     document.documentElement.dataset.glassOpacity = String(opacity);
 
@@ -61,6 +63,18 @@
         ? 'dark' : 'light';
     }
     document.documentElement.dataset.theme = t;
+
+    /* 自定义背景（localStorage('custom-bg')，/setting/ 页上传压缩后写入）：
+       内联样式优先级高于 :root 与 html[data-theme] 规则，深浅色主题都生效；
+       未设置时回落主题默认背景（bg.jpg / bg-dark.jpg）。
+       必须在样式表加载前注入，避免刷新时先闪一帧默认背景 */
+    try {
+      var customBg = localStorage.getItem('custom-bg');
+      if (customBg && customBg.indexOf('data:image/') === 0) {
+        document.documentElement.style.setProperty('--body-bg-image', 'url("' + customBg + '")');
+        document.documentElement.dataset.customBg = 'on';
+      }
+    } catch (e) { /* 同上 */ }
   })();
 </script>
 <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
@@ -85,8 +99,15 @@
 <script src="{{ "/assets/js/glass-style.js" | relative_url }}" defer></script>
 <script src="{{ "/assets/js/glass-theme.js" | relative_url }}" defer></script>
 <!-- 不透明度：读 localStorage('glass-opacity')，写 <html data-glass-opacity>；
-     与 glass-style.js 通过 glass-style-change 事件联动上限和 99% 选项 -->
+     与 glass-style.js 通过 glass-style-change 事件联动上下限与档位禁用态 -->
 <script src="{{ "/assets/js/glass-opacity.js" | relative_url }}" defer></script>
+<!-- 用户上传音乐存储（IndexedDB，window.UserTracksStore）。music-menu.js /
+     music-upload.js 都访问它，必须排在两者之前 -->
+<script src="{{ "/assets/js/user-tracks-store.js" | relative_url }}" defer></script>
+<!-- 设置页：背景图片上传（localStorage）与音乐上传（IndexedDB）。
+     两脚本都只在 /setting/ 页找到对应控件时才激活，其余页面静默退出 -->
+<script src="{{ "/assets/js/bg-upload.js" | relative_url }}" defer></script>
+<script src="{{ "/assets/js/music-upload.js" | relative_url }}" defer></script>
 <script src="{{ "/assets/js/nav-shrink.js" | relative_url }}" defer></script>
 <!-- 文章 <audio> → 自定义播放器 + 顶栏音乐区。与 nav-shrink.js 没有调用依赖
      （只共用 #site-header 上的类名），排在它后面纯粹为了可读性 -->

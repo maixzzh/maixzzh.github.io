@@ -1,7 +1,9 @@
 /* 背景音乐：顶栏选歌图标 + 曲目面板 + 播放列表
    ---------------------------------------------------------------
    三件事：
-     1. 拉 /music.json（构建期扫 music/ 生成的清单），渲染成分组列表
+     1. 拉 /music.json（构建期扫 music/ 生成的清单），并上 /setting/ 页
+        上传的用户曲目（IndexedDB，见 user-tracks-store.js），合并渲染成分组列表；
+        用户曲目归入「本地上传」组，排在最后
      2. 面板开合（点外部 / Esc / 跨 768px 断点关闭，同 search.js 的约定）
      3. 驱动播放列表：选曲 → 顺序往下播 → 放完回到第一首
 
@@ -9,7 +11,8 @@
    data-playlist，它据此在 ended/error 时不停表、不收顶栏（否则放完一首
    顶栏就消失了）；本文件只负责"下一首是谁"。两边靠这一个属性解耦，
    没有函数调用依赖。
-   无依赖、defer 加载 */
+   无依赖（仅读 window.UserTracksStore 与 'user-tracks-change' 事件）、
+   defer 加载 */
 (function () {
   'use strict';
 
@@ -84,20 +87,68 @@
       }
       var data = null;
       try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
-      if (!data || !data.length) {
-        tracks = [];
-        /* 这条提示对应 music.json 里那个 ★：清单是构建期扫盘生成的，
-           music/ 不在仓库里就会是空的 */
-        setStatus('曲目清单是空的 —— 检查 music/ 里的音频是否已提交进仓库');
-        return;
-      }
-      tracks = data;
-      setStatus('');
-      render();
-      focusRow();
+      serverTracks = data || [];
+      /* 服务器清单就绪后再并上用户上传曲目（IndexedDB 是异步读，
+         所以合并动作收敛到 mergeAndRender 一处） */
+      loadUserTracks(function (user) {
+        userTracks = user;
+        mergeAndRender();
+      });
     };
     xhr.send();
   }
+
+  /* 服务器清单（/music.json）与用户上传曲目（IndexedDB）分开持有：
+     用户曲目增删（/setting/ 页派发 user-tracks-change）时只重读
+     IndexedDB，不必重新拉 /music.json。合并顺序 = 服务器在前、用户
+     在后 —— groupOrder() 按首次出现排序，「本地上传」自然排到最后。
+     serverTracks = null 表示 /music.json 尚未加载成功。 */
+  var serverTracks = null;
+  var userTracks = [];
+
+  function mergeAndRender() {
+    if (serverTracks == null) { return; }
+    tracks = serverTracks.concat(userTracks);
+    if (!tracks.length) {
+      /* 这条提示对应 music.json 里那个 ★：清单是构建期扫盘生成的，
+         music/ 不在仓库里、且本机也没上传过音乐时才会走到这里 */
+      setStatus('曲目清单是空的 —— 检查 music/ 里的音频是否已提交进仓库');
+      return;
+    }
+    setStatus('');
+    render();
+    syncCurrent();
+    focusRow();
+  }
+
+  function loadUserTracks(cb) {
+    var store = window.UserTracksStore;
+    if (!store || !store.supported) { cb([]); return; }
+    store.all(function (err, list) {
+      var mapped = [];
+      if (!err && list) {
+        for (var i = 0; i < list.length; i++) {
+          mapped.push({
+            title: list[i].title || '未命名',
+            src: URL.createObjectURL(list[i].blob),   /* 页面存活期内有效，正是播放所需 */
+            group: '本地上传'
+          });
+        }
+      }
+      cb(mapped);
+    });
+  }
+
+  /* 用户曲目增删（/setting/ 页 music-upload.js 派发）后重混。
+     服务器清单未加载时不用动：加载完成后自然会带出最新用户曲目。
+     面板关着时列表 DOM 已清空，render/focusRow 都是安全空操作 */
+  document.addEventListener('user-tracks-change', function () {
+    if (serverTracks == null) { return; }
+    loadUserTracks(function (user) {
+      userTracks = user;
+      mergeAndRender();
+    });
+  });
 
   /* ============ 4. 渲染 ============ */
   /* 分组顺序：根目录（group 为空串）永远第一，其余按清单里首次出现的先后 */

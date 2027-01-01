@@ -107,11 +107,12 @@ html[data-theme="dark"] {
 }
 
 /* ============================================================
-   玻璃不透明度档位：JS 只写 <html data-glass-opacity="20|…|99">，
+   玻璃不透明度档位：JS 只写 <html data-glass-opacity="5|20|…|99">，
    这里映射为统一的 --glass-alpha。
-   liquid 上限 90、frost 上限 99；99 在 liquid 下由 JS 和下方防御
-   规则双重钳制。纯色模式不参与，浮层恢复到固定实底值。
+   liquid 5–90、frost 70–99；liquid 的 99 与 frost 低于 70 的档位
+   由 JS 和下方防御规则双重钳制。纯色模式不参与，浮层恢复到固定实底值。
    ============================================================ */
+html[data-glass-opacity="5"] { --glass-alpha: 0.05; }
 html[data-glass-opacity="20"] { --glass-alpha: 0.20; }
 html[data-glass-opacity="30"] { --glass-alpha: 0.30; }
 html[data-glass-opacity="40"] { --glass-alpha: 0.40; }
@@ -124,6 +125,16 @@ html[data-glass-opacity="99"] { --glass-alpha: 0.99; }
 
 /* 防御：万一 JS 未钳制，Liquid Glass 也不得超过 90% */
 html[data-glass="liquid"][data-glass-opacity="99"] { --glass-alpha: 0.90; }
+
+/* 防御：高斯模糊最低 70%，低于它的档位一律钳回 0.70 */
+html[data-glass="frost"][data-glass-opacity="5"],
+html[data-glass="frost"][data-glass-opacity="20"],
+html[data-glass="frost"][data-glass-opacity="30"],
+html[data-glass="frost"][data-glass-opacity="40"],
+html[data-glass="frost"][data-glass-opacity="50"],
+html[data-glass="frost"][data-glass-opacity="60"] {
+  --glass-alpha: 0.70;
+}
 
 /* 纯色模式不适用设置。搜索/音乐/分享浮层仍使用 frost 令牌，
    这里把 alpha 固定回原来的实底值，避免在纯色下仍被历史档位影响。
