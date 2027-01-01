@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% comment %}
+  设置页专用布局：页面主体是纯 HTML（含 include 展开），不进 Markdown 转换。
+  曾放在 setting.md 正文里（Jekyll 先渲染 Liquid、后跑 kramdown），开启
+  kramdown.parse_block_html 后，include 里 4 空格缩进的 <button> 行会被
+  kramdown 当作缩进代码块转义成纯文本（按钮显示为 HTML 源代码）。
+  布局文件不经过 Markdown 转换，结构上有保证，以后往里加多少 HTML 都安全。
+{% endcomment %}
+<article class="page glass-card">
+  <h1>{{ page.title }}</h1>
+  <div class="page-content">
+    <p class="settings-desc">在这里调整站点的外观。选择会保存在本机，下次访问自动生效。不透明度只影响顶栏、玻璃卡片和弹出面板；文章正文阅读区保持固定的可读底色。自定义背景与上传的音乐同样只保存在本机浏览器。</p>
+    <div class="settings-page">
+      {% include style-switches.html %}
+      {% include bg-upload.html %}
+      {% include music-upload.html %}
+    </div>
+  </div>
+</article>

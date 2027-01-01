@@ -216,23 +216,42 @@ check('8b. 文章 <details> 渲染为代码块',
 check('8c. 生成 HTML 的 <code> 结构配对',
       out8.scan(/<pre[^>]*><code/).size == out8.scan('</code></pre>').size)
 
-# 9. 设置页：Liquid 展开后过 kramdown，结构不被改写
-page_src = expand_liquid(ROOT.join('setting.md'))
-page_body = strip_front_matter(page_src)
-out9 = render(page_body)
-src_buttons = page_body.scan('<button').size
-out_buttons = out9.scan('<button').size
-check('9a. 设置页 <button> 数量保持（源 %d → 输出 %d）' % [src_buttons, out_buttons],
-      src_buttons.positive? && out_buttons == src_buttons)
+# 9. 设置页：HTML 已移入布局（布局不经 Markdown 转换），结构上有保证
+setting_src = File.read(ROOT.join('setting.md'))
+check('9a. setting.md 正文为空（HTML 结构上绕过 kramdown）',
+      strip_front_matter(setting_src).strip.empty?)
+layout_src = expand_liquid(ROOT.join('_layouts/settings.html'))
+check('9b. settings 布局含说明与全部控件（include 已展开）',
+      ['settings-desc', 'settings-page', 'id="settings-theme-title"',
+       'id="custom-bg-input"', 'id="custom-music-input"'].all? { |s| layout_src.include?(s) },
+      layout_src[0, 400])
 key_ids = ['id="glass-opacity"', 'id="glass-opacity-note"', 'data-theme="light"',
            'data-style="liquid"', 'option value="5"', 'id="custom-bg-input"',
            'id="custom-bg-reset"', 'id="custom-bg-preview"', 'id="custom-bg-note"',
            'id="custom-music-input"', 'id="custom-music-list"',
            'id="custom-music-progress"', 'id="custom-music-note"']
-check('9b. 设置页关键属性/ID 全部保留',
-      key_ids.all? { |s| out9.include?(s) },
-      "缺失: #{key_ids.reject { |s| out9.include?(s) }.join(', ')}")
-check('9c. 无 Markdown 记号残留', !out9.include?('**') && !out9.include?('##'))
+check('9c. 布局展开后关键属性/ID 全部保留',
+      key_ids.all? { |s| layout_src.include?(s) },
+      "缺失: #{key_ids.reject { |s| layout_src.include?(s) }.join(', ')}")
+
+# 10. 标签页：同样移入布局（<ul> 是块级元素，原 tags.md 正文有同类解析风险）
+tags_src = File.read(ROOT.join('tags.md'))
+check('10a. tags.md 正文为空（HTML 结构上绕过 kramdown）',
+      strip_front_matter(tags_src).strip.empty?)
+tags_layout = expand_liquid(ROOT.join('_layouts/tags.html'))
+check('10b. tags 布局含循环与 h2/ul 结构',
+      tags_layout.include?('site.tags') &&
+      tags_layout.include?('<h2>{{ tag[0] }}</h2>') &&
+      tags_layout.include?('<ul>') && tags_layout.include?('<li>'),
+      tags_layout[0, 300])
+
+# 11. 首页 intro：仍走 kramdown 的正文（<p> 为 span 级元素），渲染原样保留
+index_src = File.read(ROOT.join('index.md'))
+out11 = render(strip_front_matter(index_src))
+check('11. 首页 intro 的 <p>/<br> 原样保留',
+      out11.include?('<p class="intro">') && out11.include?('<br>') &&
+      !out11.include?('&lt;br&gt;'),
+      out11)
 
 # ---------------------------------------------------------------
 puts

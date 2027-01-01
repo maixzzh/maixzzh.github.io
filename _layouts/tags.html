@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% comment %}
+  标签页专用布局：主体由 Liquid 循环生成 <h2>/<ul>/<li>，不进 Markdown 转换。
+  与 settings 布局同理：原 tags.md 正文（Liquid 先渲染、kramdown 后转换）在
+  kramdown.parse_block_html 开启后，<ul>（块级元素）内容会被 kramdown 重新
+  解析，2 空格缩进的 <li> 行有被改写/转义的风险。布局文件不经 Markdown
+  转换，结构上有保证。
+{% endcomment %}
+<article class="page glass-card">
+  <h1>{{ page.title }}</h1>
+  <div class="page-content">
+    {% comment %}
+      site.tags 是「标签 → 文章数组」的哈希，没法整体 where_exp 过滤，
+      只能在内层逐标签过滤。外层还要判过滤后的篇数：否则只有私密文章的标签
+      会留下一个空的 <h2>，标签名本身就泄漏了。
+    {% endcomment %}
+    {% for tag in site.tags %}
+    {% assign tag_posts = tag[1] | where_exp: "p", "p.secret == 0" %}
+    {% if tag_posts.size > 0 %}
+    <h2>{{ tag[0] }}</h2>
+    <ul>
+      {% for post in tag_posts %}
+      <li>{{ post.date | date: site.date_format }} · <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% endfor %}
+  </div>
+</article>
